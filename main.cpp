@@ -1,9 +1,10 @@
 #include <iostream>
 #include "graph.h"
-
+#include "weightedGraph.h"
 
 int main()
 {
+#if 0       //@无向无权图
     Graph gp(5);
     gp.add_edge(0, 1);
     gp.add_edge(0, 2);
@@ -14,6 +15,18 @@ int main()
     gp.add_edge(1, 4);
 
     gp.print_graph();
+#endif       //@无向无权图
+
+    WeighedGraph w_gp(10);
+    w_gp.add_edge(0, 1, 0.1);
+    w_gp.add_edge(1, 0, 1.0);
+    w_gp.add_edge(0, 2, 0.2);
+    w_gp.add_edge(3, 0, 3.0);
+    w_gp.add_edge(0, 4, 0.4);
+    w_gp.add_edge(1, 4, 1.4);
+    w_gp.add_edge(2, 1, 2.1);
+
+    w_gp.printGraph();
 
     return 0;
 }
