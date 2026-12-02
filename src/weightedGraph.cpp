@@ -29,6 +29,10 @@ bool WeighedGraph::add_edge(int u, int w, double weight)
 
 bool WeighedGraph::isNeighbor(int u, int w) const
 {
+    if (u == w || u < 0 || u >= m_vertexCnt || w < 0 || w >= m_vertexCnt)
+    {
+        return false;
+    }
     for (auto elem : m_adj[u])
     {
         if (elem.m_toVertex == w)

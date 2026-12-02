@@ -15,14 +15,18 @@ bool Graph::add_edge(int u, int w)
     {
         return false;
     }
+    if (is_neighbor(u, w))
+    {
+        return false;
+    }
 
     m_adj[u].push_back(w);
-    std::sort(m_adj[u].begin(), m_adj[u].end());
-    m_adj[u].erase(std::unique(m_adj[u].begin(), m_adj[u].end()), m_adj[u].end());
+    // std::sort(m_adj[u].begin(), m_adj[u].end());
+    // m_adj[u].erase(std::unique(m_adj[u].begin(), m_adj[u].end()), m_adj[u].end());
 
     m_adj[w].push_back(u);
-    std::sort(m_adj[w].begin(), m_adj[w].end());
-    m_adj[w].erase(std::unique(m_adj[w].begin(), m_adj[w].end()), m_adj[w].end());
+    // std::sort(m_adj[w].begin(), m_adj[w].end());
+    // m_adj[w].erase(std::unique(m_adj[w].begin(), m_adj[w].end()), m_adj[w].end());
 
     return true;
 }
