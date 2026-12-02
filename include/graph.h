@@ -52,6 +52,14 @@ public:
     */
     const std::vector<int>& get_neighbors(int v) const;
 
+    /*
+     * @brief: 判断两个顶点是否相邻
+     * @int u: 顶点u
+     * @int w: 顶点w
+     * @return bool: 判断是否相邻
+    */
+    bool is_neighbor(int u, int w) const;
+
 }; //!class Graph
 
 #endif // !__GRAPH_H__

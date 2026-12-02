@@ -59,3 +59,22 @@ bool Graph::remove_edge(int u, int w)
     auto it2 = m_adj[w].erase(iter);
     return (it1 != m_adj[u].end()) && (it2 != m_adj[w].end());
 }
+
+
+bool Graph::is_neighbor(int u, int w) const
+{
+    if (u == w || u < 0 || u >= m_Vcnt || w < 0 || w >= m_Vcnt)
+    {
+        return false;
+    }
+
+    auto iter = std::find(m_adj[u].begin(), m_adj[u].end(), w);
+    if (iter != m_adj[u].end())
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
