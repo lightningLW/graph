@@ -1,0 +1,61 @@
+/***********************************************************************************************************************
+* @file: graph.cpp
+* @brief: 无向无权图的功能模块的实现
+* @date: 2026-12-02
+* @update:
+* @author: lightningLW
+* @note: 基本简单的实现
+***********************************************************************************************************************/
+
+#include "graph.h"
+
+bool Graph::add_edge(int u, int w)
+{
+    if (u == w || u < 0 || u >= m_Vcnt || w < 0 || w >= m_Vcnt)
+    {
+        return false;
+    }
+
+    m_adj[u].push_back(w);
+    std::sort(m_adj[u].begin(), m_adj[u].end());
+    m_adj[u].erase(std::unique(m_adj[u].begin(), m_adj[u].end()), m_adj[u].end());
+
+    m_adj[w].push_back(u);
+    std::sort(m_adj[w].begin(), m_adj[w].end());
+    m_adj[w].erase(std::unique(m_adj[w].begin(), m_adj[w].end()), m_adj[w].end());
+
+    return true;
+}
+
+void Graph::print_graph() const
+{
+    for (int i = 0; i != m_Vcnt; ++i)
+    {
+        if (!m_adj[i].empty())
+        {
+            std::cout << "第" << i << "顶点的邻接顶点: ";
+        }
+        for (auto elem : m_adj[i])
+        {
+            std::cout << elem << "\t";
+        }
+        if (!m_adj[i].empty())
+        {
+            std::cout << std::endl;
+        }
+    }
+}
+
+const std::vector<int>& Graph::get_neighbors(int v) const
+{
+    return m_adj[v];
+}
+
+bool Graph::remove_edge(int u, int w)
+{
+    auto iter = std::find(m_adj[u].begin(), m_adj[u].end(), w);
+    auto it1 = m_adj[u].erase(iter);
+    iter = std::find(m_adj[w].begin(), m_adj[w].end(), u);
+    auto it2 = m_adj[w].erase(iter);
+    return (it1 != m_adj[u].end()) && (it2 != m_adj[w].end());
+}
