@@ -82,3 +82,21 @@ bool Graph::is_neighbor(int u, int w) const
         return false;
     }
 }
+
+void Graph::_DFS(int s)
+{
+    if (s < 0 || s >= m_Vcnt)
+    {
+        return;
+    }
+    if (m_visited[s] == true)
+    {
+        return;
+    }
+    m_visited[s] = true;
+    std::cout << "[" << s << "]" << "-->";
+    for (auto elem : m_adj[s])
+    {
+        _DFS(elem);
+    }
+}

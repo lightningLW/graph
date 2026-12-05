@@ -17,11 +17,30 @@ class Graph {
 private:
     int m_Vcnt;      //顶点的数量
     std::vector<std::vector<int>> m_adj;       //内vector是存储邻接顶点的, 外vector是存储图的所有顶点
+    std::vector<bool> m_visited;
+    /*
+     * @brief: 深度优先搜索
+     * @int s: 起点
+    */
+    void _DFS(int s);
+
+    /*
+     * @brief: 重置m_visited数组 为 false
+    */
+    void _reset_visited()
+    {
+        for (auto elem : m_visited)
+        {
+            elem = false;
+        }
+    }
 
 public:
     Graph(int v) : m_Vcnt(v)
     {
         m_adj.resize(m_Vcnt);     //外vector的size
+        m_visited.resize(m_Vcnt, false);
+
     }
     ~Graph() = default;
     /*
@@ -60,6 +79,15 @@ public:
     */
     bool is_neighbor(int u, int w) const;
 
+    /*
+     * @brief: 深度优先搜索
+     * @int s: 起点
+    */
+    void DFS(int s)
+    {
+        _reset_visited();
+        _DFS(s);
+    }
 }; //!class Graph
 
 #endif // !__GRAPH_H__

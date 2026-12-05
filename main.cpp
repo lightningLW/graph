@@ -4,19 +4,23 @@
 
 int main()
 {
-#if 0       //@无向无权图
+#if 1       //@无向无权图
     Graph gp(5);
-    gp.add_edge(0, 1);
+    gp.add_edge(0, 4);
     gp.add_edge(0, 2);
     gp.add_edge(0, 3);
-    gp.add_edge(0, 4);
+    gp.add_edge(0, 1);
 
     gp.add_edge(1, 2);
     gp.add_edge(1, 4);
 
     gp.print_graph();
+
+    std::cout << std::endl;
+    gp.DFS(0);
 #endif       //@无向无权图
 
+#if 0  //@有向有权图
     WeighedGraph w_gp(10);
     w_gp.add_edge(0, 1, 0.1);
     w_gp.add_edge(1, 0, 1.0);
@@ -27,6 +31,7 @@ int main()
     w_gp.add_edge(2, 1, 2.1);
 
     w_gp.printGraph();
+#endif  //!@有向有权图
 
     return 0;
 }
