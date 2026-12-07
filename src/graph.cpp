@@ -104,7 +104,7 @@ void Graph::_DFS(int s)
     }
 }
 
-void Graph::_lastPath(int s, int* parentVertex)
+void Graph::_lastPath_DFS(int s, int* parentVertex)
 {
     if (s < 0 || s >= m_Vcnt)
     {
@@ -121,9 +121,32 @@ void Graph::_lastPath(int s, int* parentVertex)
         if (m_visited[elem] == false)
         {
             parentVertex[elem] = s;
-            _lastPath(elem, parentVertex);
+            _lastPath_DFS(elem, parentVertex);
         }
     }
+}
+
+void Graph::_lastPath_BFS(int* parentVertex)
+{
+    if (m_queueBFS.empty())
+    {
+        return;
+    }
+    for (auto elem : m_queueBFS)
+    {
+        m_visited[elem] = true;
+        m_queueBFS.pop_front();
+        for (auto neighbor : m_adj[elem])
+        {
+            if (m_visited[neighbor] == false)
+            {
+                m_visited[neighbor] = true;
+                parentVertex[neighbor] = elem;
+                m_queueBFS.push_back(neighbor);
+            }
+        }
+    }
+    _lastPath_BFS(parentVertex);
 }
 
 std::vector<int> Graph::path_DFS(int s, int d)
@@ -138,11 +161,43 @@ std::vector<int> Graph::path_DFS(int s, int d)
     std::fill(parentVertex, parentVertex+m_Vcnt, -1);
 
     _reset_visited();
-    _lastPath(s, parentVertex);
+    _lastPath_DFS(s, parentVertex);
     // for (int i = 0; i != m_Vcnt; ++i)
     // {
     //     std::cout << i << ": " << parentVertex[i] << std::endl;
     // }
+    if (parentVertex[d] == -1)
+    {
+        res.push_back(-1);
+        return res;
+    }
+    int target = d;
+    while (target != s)
+    {
+        res.push_back(target);
+        target = parentVertex[target];
+    }
+    res.push_back(target);
+    return res;
+}
+
+std::vector<int> Graph::path_BFS(int s, int d)
+{
+    std::vector<int> res;
+    if (s < 0 || s >= m_Vcnt || d < 0 || d >= m_Vcnt)
+    {
+        res.push_back(-1);
+        return res;
+    }
+
+    int parentVertex[m_Vcnt];
+    std::fill(parentVertex, parentVertex + m_Vcnt, -1);         //将每个顶点的父顶点置为-1
+
+    _reset_visited();       //每个顶点置为没有被访问
+    m_queueBFS.clear();
+    m_queueBFS.push_back(s);
+    _lastPath_BFS(parentVertex);
+
     if (parentVertex[d] == -1)
     {
         res.push_back(-1);

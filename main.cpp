@@ -28,8 +28,14 @@ int main()
     gp.add_edge(5, 3);
     gp.add_edge(5, 0);
 
+    // gp.add_edge(0, 1);
+    // gp.add_edge(0, 5);
+    // gp.add_edge(5, 4);
+    // gp.add_edge(4, 2);
+    // gp.add_edge(2, 3);
+
     std::vector<int> path;
-    path = gp.path_DFS(2, 1);
+    path = gp.path_BFS(2, 1);
     for (auto it = path.rbegin(); it != path.rend(); ++it)
     {
         if (it == path.rend()-1)

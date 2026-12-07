@@ -12,12 +12,15 @@
 
 #include <iostream>
 #include <vector>
+#include <deque>
 
 class Graph {
 private:
     int m_Vcnt;      //顶点的数量
     std::vector<std::vector<int>> m_adj;       //内vector是存储邻接顶点的, 外vector是存储图的所有顶点
     std::vector<bool> m_visited;
+    std::deque<int> m_queueBFS;
+
     /*
      * @brief: 深度优先搜索
      * @int s: 起点
@@ -38,9 +41,15 @@ private:
     /*
      * @brief: 起点s到所有其他连通顶点的最后路径的父顶点
      * @ int s: 起点
-     * @return int*: 与s连通的顶点的最后一条路径的父节点; 如果与s不连通, 记为-1
+     * int* parentVertex: 索引顶点对应的父顶点.
     */
-    void _lastPath(int s, int* parentVertex);
+    void _lastPath_DFS(int s, int* parentVertex);
+
+    /*
+     * @brief: 根据 m_queueBFS队列, 广度优先搜索 计算顶点的父顶点
+     * int* parentVertex: 索引顶点对应的父顶点.
+    */
+    void _lastPath_BFS(int* parentVertex);
 
 public:
     Graph(int v) : m_Vcnt(v)
@@ -110,6 +119,15 @@ public:
      * @note: vector[0] = -1 表示不连通
     */
     std::vector<int> path_DFS(int s, int d);
+
+    /*
+     * @brief: BFS 搜索起点s到终点d的路径(最短路径)
+     * @int s: 起点
+     * @int d: 终点
+     * @return std::vector<int>: s-->d的路径
+     * @note: vector[0] = -1 表示不连通
+    */
+    std::vector<int> path_BFS(int s, int d);
 
 }; //!class Graph
 
