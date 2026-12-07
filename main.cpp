@@ -5,14 +5,28 @@
 int main()
 {
 #if 1       //@无向无权图
-    Graph gp(5);
-    gp.add_edge(0, 4);
-    gp.add_edge(0, 2);
-    gp.add_edge(0, 3);
+    Graph gp(6);
+    gp.add_edge(0, 5);
     gp.add_edge(0, 1);
+    gp.add_edge(0, 2);
 
+    gp.add_edge(1, 0);
     gp.add_edge(1, 2);
-    gp.add_edge(1, 4);
+
+    gp.add_edge(2, 0);
+    gp.add_edge(2, 1);
+    gp.add_edge(2, 3);
+    gp.add_edge(2, 4);
+
+    gp.add_edge(3, 2);
+    gp.add_edge(3, 4);
+    gp.add_edge(3, 5);
+
+    gp.add_edge(4, 2);
+    gp.add_edge(4, 3);
+
+    gp.add_edge(5, 3);
+    gp.add_edge(5, 0);
 
     gp.print_graph();
 

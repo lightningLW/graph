@@ -97,6 +97,9 @@ void Graph::_DFS(int s)
     std::cout << "[" << s << "]" << "-->";
     for (auto elem : m_adj[s])
     {
-        _DFS(elem);
+        if (m_visited[elem] == false)
+        {
+            _DFS(elem);
+        }
     }
 }
