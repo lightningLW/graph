@@ -35,6 +35,13 @@ private:
         }
     }
 
+    /*
+     * @brief: 起点s到所有其他连通顶点的最后路径的父顶点
+     * @ int s: 起点
+     * @return int*: 与s连通的顶点的最后一条路径的父节点; 如果与s不连通, 记为-1
+    */
+    void _lastPath(int s, int* parentVertex);
+
 public:
     Graph(int v) : m_Vcnt(v)
     {
@@ -88,6 +95,22 @@ public:
         _reset_visited();
         _DFS(s);
     }
+
+    /*
+     * @brief: 获取图的顶点数量
+     * @return size_t: 顶点的数量
+    */
+    size_t vertex_cnt() const;
+
+    /*
+     * @brief: DFS 搜索起点s到终点d的路径
+     * @int s: 起点
+     * @int d: 终点
+     * @return std::vector<int>: s-->d的路径
+     * @note: vector[0] = -1 表示不连通
+    */
+    std::vector<int> path_DFS(int s, int d);
+
 }; //!class Graph
 
 #endif // !__GRAPH_H__

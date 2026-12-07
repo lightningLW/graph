@@ -94,7 +94,7 @@ void Graph::_DFS(int s)
         return;
     }
     m_visited[s] = true;
-    std::cout << "[" << s << "]" << "-->";
+    // std::cout << "[" << s << "]" << "-->";
     for (auto elem : m_adj[s])
     {
         if (m_visited[elem] == false)
@@ -102,4 +102,63 @@ void Graph::_DFS(int s)
             _DFS(elem);
         }
     }
+}
+
+void Graph::_lastPath(int s, int* parentVertex)
+{
+    if (s < 0 || s >= m_Vcnt)
+    {
+        return;
+    }
+    if (m_visited[s] == true)
+    {
+        return;
+    }
+    m_visited[s] = true;
+    // std::cout << "[" << s << "]" << "-->";
+    for (auto elem : m_adj[s])
+    {
+        if (m_visited[elem] == false)
+        {
+            parentVertex[elem] = s;
+            _lastPath(elem, parentVertex);
+        }
+    }
+}
+
+std::vector<int> Graph::path_DFS(int s, int d)
+{
+    std::vector<int> res;
+    if (s < 0 || s >= m_Vcnt || d < 0 || d >= m_Vcnt)
+    {
+        res.push_back(-1);
+        return res;
+    }
+    int parentVertex[m_Vcnt];
+    std::fill(parentVertex, parentVertex+m_Vcnt, -1);
+
+    _reset_visited();
+    _lastPath(s, parentVertex);
+    // for (int i = 0; i != m_Vcnt; ++i)
+    // {
+    //     std::cout << i << ": " << parentVertex[i] << std::endl;
+    // }
+    if (parentVertex[d] == -1)
+    {
+        res.push_back(-1);
+        return res;
+    }
+    int target = d;
+    while (target != s)
+    {
+        res.push_back(target);
+        target = parentVertex[target];
+    }
+    res.push_back(target);
+    return res;
+}
+
+size_t Graph::vertex_cnt() const
+{
+    return m_Vcnt;
 }

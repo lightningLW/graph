@@ -28,10 +28,19 @@ int main()
     gp.add_edge(5, 3);
     gp.add_edge(5, 0);
 
-    gp.print_graph();
-
-    std::cout << std::endl;
-    gp.DFS(0);
+    std::vector<int> path;
+    path = gp.path_DFS(2, 1);
+    for (auto it = path.rbegin(); it != path.rend(); ++it)
+    {
+        if (it == path.rend()-1)
+        {
+            std::cout << *it;
+        }
+        else
+        {
+            std::cout << *it << "-->";
+        }
+    }
 #endif       //@无向无权图
 
 #if 0  //@有向有权图
