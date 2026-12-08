@@ -95,6 +95,7 @@ void Graph::_DFS(int s)
     }
     m_visited[s] = true;
     // std::cout << "[" << s << "]" << "-->";
+    m_connectedGraph[m_connectedGraphCnt - 1].push_back(s);
     for (auto elem : m_adj[s])
     {
         if (m_visited[elem] == false)
@@ -216,4 +217,21 @@ std::vector<int> Graph::path_BFS(int s, int d)
 size_t Graph::vertex_cnt() const
 {
     return m_Vcnt;
+}
+
+void Graph::_connectedGraphHelper()
+{
+    _reset_visited();
+    m_connectedGraphCnt = 0;
+    m_connectedGraph.clear();
+
+    for (int i = 0; i != m_Vcnt; ++i)
+    {
+        if (m_visited[i] == false)
+        {
+            ++m_connectedGraphCnt;
+            m_connectedGraph.resize(m_connectedGraphCnt);
+            _DFS(i);
+        }
+    }
 }

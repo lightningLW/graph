@@ -20,6 +20,8 @@ private:
     std::vector<std::vector<int>> m_adj;       //内vector是存储邻接顶点的, 外vector是存储图的所有顶点
     std::vector<bool> m_visited;
     std::deque<int> m_queueBFS;
+    int m_connectedGraphCnt;
+    std::vector<std::vector<int>> m_connectedGraph;
 
     /*
      * @brief: 深度优先搜索
@@ -51,12 +53,17 @@ private:
     */
     void _lastPath_BFS(int* parentVertex);
 
+    /*
+     * @brief: 获取连通分量的数目
+    */
+    void _connectedGraphHelper();
+
 public:
     Graph(int v) : m_Vcnt(v)
     {
         m_adj.resize(m_Vcnt);     //外vector的size
         m_visited.resize(m_Vcnt, false);
-
+        m_connectedGraphCnt = 0;
     }
     ~Graph() = default;
     /*
@@ -128,6 +135,24 @@ public:
      * @note: vector[0] = -1 表示不连通
     */
     std::vector<int> path_BFS(int s, int d);
+
+    /*
+     * @brief: 获取连通分量的数目
+    */
+    size_t connectedGraph_cnt()
+    {
+        _connectedGraphHelper();
+        return m_connectedGraphCnt;
+    }
+
+    /*
+     * @brief: 获取具体连通分量
+    */
+    std::vector<std::vector<int>> connectedGraph()
+    {
+        _connectedGraphHelper();
+        return m_connectedGraph;
+    }
 
 }; //!class Graph
 

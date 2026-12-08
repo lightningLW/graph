@@ -6,47 +6,60 @@ int main()
 {
 #if 1       //@无向无权图
     Graph gp(6);
-    gp.add_edge(0, 5);
-    gp.add_edge(0, 1);
-    gp.add_edge(0, 2);
-
-    gp.add_edge(1, 0);
-    gp.add_edge(1, 2);
-
-    gp.add_edge(2, 0);
-    gp.add_edge(2, 1);
-    gp.add_edge(2, 3);
-    gp.add_edge(2, 4);
-
-    gp.add_edge(3, 2);
-    gp.add_edge(3, 4);
-    gp.add_edge(3, 5);
-
-    gp.add_edge(4, 2);
-    gp.add_edge(4, 3);
-
-    gp.add_edge(5, 3);
-    gp.add_edge(5, 0);
-
-    // gp.add_edge(0, 1);
     // gp.add_edge(0, 5);
-    // gp.add_edge(5, 4);
-    // gp.add_edge(4, 2);
+    // gp.add_edge(0, 1);
+    // gp.add_edge(0, 2);
+    //
+    // gp.add_edge(1, 0);
+    // gp.add_edge(1, 2);
+    //
+    // gp.add_edge(2, 0);
+    // gp.add_edge(2, 1);
     // gp.add_edge(2, 3);
+    // gp.add_edge(2, 4);
+    //
+    // gp.add_edge(3, 2);
+    // gp.add_edge(3, 4);
+    // gp.add_edge(3, 5);
+    //
+    // gp.add_edge(4, 2);
+    // gp.add_edge(4, 3);
+    //
+    // gp.add_edge(5, 3);
+    // gp.add_edge(5, 0);
 
-    std::vector<int> path;
-    path = gp.path_BFS(2, 1);
-    for (auto it = path.rbegin(); it != path.rend(); ++it)
+    gp.add_edge(0, 1);
+    gp.add_edge(0, 5);
+    gp.add_edge(5, 4);
+    gp.add_edge(4, 2);
+    gp.add_edge(2, 3);
+
+    // size_t cnt = gp.connectedGraph_cnt();
+
+    auto connectedVec = gp.connectedGraph();
+    for (auto elem_vec : connectedVec)
     {
-        if (it == path.rend()-1)
+        for (auto elem : elem_vec)
         {
-            std::cout << *it;
+            std::cout << elem << " ";
         }
-        else
-        {
-            std::cout << *it << "-->";
-        }
+        std::cout << std::endl;
     }
+
+
+    // std::vector<int> path;
+    // path = gp.path_BFS(2, 1);
+    // for (auto it = path.rbegin(); it != path.rend(); ++it)
+    // {
+    //     if (it == path.rend()-1)
+    //     {
+    //         std::cout << *it;
+    //     }
+    //     else
+    //     {
+    //         std::cout << *it << "-->";
+    //     }
+    // }
 #endif       //@无向无权图
 
 #if 0  //@有向有权图
