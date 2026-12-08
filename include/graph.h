@@ -54,7 +54,7 @@ private:
     void _lastPath_BFS(int* parentVertex);
 
     /*
-     * @brief: 获取连通分量的数目
+     * @brief: 计算连通分量
     */
     void _connectedGraphHelper();
 
