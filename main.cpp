@@ -33,18 +33,24 @@ int main()
     gp.add_edge(5, 4);
     gp.add_edge(4, 2);
     gp.add_edge(2, 3);
+    gp.add_edge(5, 1);
+
+    if (gp.isCycle() == true)
+    {
+        std::cout << "有环" << std::endl;
+    }
 
     // size_t cnt = gp.connectedGraph_cnt();
 
-    auto connectedVec = gp.connectedGraph();
-    for (auto elem_vec : connectedVec)
-    {
-        for (auto elem : elem_vec)
-        {
-            std::cout << elem << " ";
-        }
-        std::cout << std::endl;
-    }
+    // auto connectedVec = gp.connectedGraph();
+    // for (auto elem_vec : connectedVec)
+    // {
+    //     for (auto elem : elem_vec)
+    //     {
+    //         std::cout << elem << " ";
+    //     }
+    //     std::cout << std::endl;
+    // }
 
 
     // std::vector<int> path;

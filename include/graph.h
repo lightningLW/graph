@@ -22,6 +22,7 @@ private:
     std::deque<int> m_queueBFS;
     int m_connectedGraphCnt;
     std::vector<std::vector<int>> m_connectedGraph;
+    bool m_isCycle;
 
     /*
      * @brief: 深度优先搜索
@@ -64,6 +65,7 @@ public:
         m_adj.resize(m_Vcnt);     //外vector的size
         m_visited.resize(m_Vcnt, false);
         m_connectedGraphCnt = 0;
+        m_isCycle = false;
     }
     ~Graph() = default;
     /*
@@ -154,6 +156,10 @@ public:
         return m_connectedGraph;
     }
 
+    /*
+     * @brief: 是否是存在环
+    */
+    bool isCycle();
 }; //!class Graph
 
 #endif // !__GRAPH_H__

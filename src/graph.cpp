@@ -122,6 +122,13 @@ void Graph::_lastPath_DFS(int s, int* parentVertex)
         if (m_visited[elem] == false)
         {
             parentVertex[elem] = s;
+            for (int j : m_adj[elem])
+            {
+                if (m_visited[j] == true && j != s)       //有环
+                {
+                    m_isCycle = true;
+                }
+            }
             _lastPath_DFS(elem, parentVertex);
         }
     }
@@ -234,4 +241,17 @@ void Graph::_connectedGraphHelper()
             _DFS(i);
         }
     }
+}
+
+bool Graph::isCycle()
+{
+    int parentVertex[m_Vcnt];
+    std::fill(parentVertex, parentVertex+m_Vcnt, -1);
+
+    _reset_visited();
+    for (int i = 0; i != m_Vcnt; ++i)
+    {
+        _lastPath_DFS(i, parentVertex);
+    }
+    return m_isCycle;
 }
