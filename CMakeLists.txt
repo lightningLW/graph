@@ -28,6 +28,7 @@ add_executable(a
     ${PROJECT_SOURCE_DIR}/main.cpp
     ${PROJECT_SOURCE_DIR}/src/graph.cpp
     ${PROJECT_SOURCE_DIR}/src/weightedGraph.cpp
+    ${PROJECT_SOURCE_DIR}/src/union_find.cpp
 )
 # !@指定 可执行文件
 
