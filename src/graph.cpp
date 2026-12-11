@@ -95,7 +95,10 @@ void Graph::_DFS(int s)
     }
     m_visited[s] = true;
     // std::cout << "[" << s << "]" << "-->";
-    m_connectedGraph[m_connectedGraphCnt - 1].push_back(s);
+    if (m_connectedGraphCnt >= 1)
+    {
+        m_connectedGraph[m_connectedGraphCnt - 1].push_back(s);
+    }
     for (auto elem : m_adj[s])
     {
         if (m_visited[elem] == false)
