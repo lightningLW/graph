@@ -16,6 +16,15 @@
 
 class Graph {
 private:
+
+    enum class Color {
+        NO = -1, 
+        RED = 0,
+        BLACK = 1,
+    }; //!enum class Color
+    std::vector<Color> m_vertexColor;
+    bool m_isTwoGraph = true;
+
     int m_Vcnt;      //顶点的数量
     std::vector<std::vector<int>> m_adj;       //内vector是存储邻接顶点的, 外vector是存储图的所有顶点
     std::vector<bool> m_visited;
@@ -59,6 +68,12 @@ private:
     */
     void _connectedGraphHelper();
 
+    /*
+     * @brief: DFS判断是否是二分图
+     * param int @v: 当前节点
+    */
+    void _is_twoGraph(int v);
+
 public:
     Graph(int v) : m_Vcnt(v)
     {
@@ -66,6 +81,7 @@ public:
         m_visited.resize(m_Vcnt, false);
         m_connectedGraphCnt = 0;
         m_isCycle = false;
+        m_vertexColor.resize(m_Vcnt, Color::NO);
     }
     ~Graph() = default;
     /*
@@ -160,6 +176,20 @@ public:
      * @brief: 是否是存在环
     */
     bool isCycle();
+
+    bool is_twoGraph()
+    {
+        _reset_visited();
+        for (int i = 0; i != m_Vcnt; ++i)
+        {
+            if (m_isTwoGraph == false)
+            {
+                break;
+            }
+            _is_twoGraph(i);
+        }
+        return m_isTwoGraph;
+    }
 }; //!class Graph
 
 #endif // !__GRAPH_H__

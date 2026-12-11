@@ -5,7 +5,7 @@
 int main()
 {
 #if 1       //@无向无权图
-    Graph gp(6);
+    Graph gp(8);
     // gp.add_edge(0, 5);
     // gp.add_edge(0, 1);
     // gp.add_edge(0, 2);
@@ -38,6 +38,15 @@ int main()
     if (gp.isCycle() == true)
     {
         std::cout << "有环" << std::endl;
+    }
+
+    if (gp.is_twoGraph() == true)
+    {
+        std::cout << "是 二分图!" << std::endl;
+    }
+    else
+    {
+        std::cout << "不是 二分图!" << std::endl;
     }
 
     // size_t cnt = gp.connectedGraph_cnt();

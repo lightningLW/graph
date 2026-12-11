@@ -258,3 +258,49 @@ bool Graph::isCycle()
     }
     return m_isCycle;
 }
+
+void Graph::_is_twoGraph(int v)
+{
+    if (m_visited[v] == true)
+    {
+        return;
+    }
+    m_visited[v] = true;
+    if (m_vertexColor[v] == Color::NO)
+    {
+        m_vertexColor[v] = Color::RED;
+    }
+    for (auto neighbor : m_adj[v])
+    {
+        if (m_visited[neighbor] == false)
+        {
+            if (m_vertexColor[neighbor] == Color::NO)           //需要对邻居进行染色
+            {
+                if (m_vertexColor[v] == Color::RED)
+                {
+                    m_vertexColor[neighbor] = Color::BLACK;
+                }
+                else
+                {
+                    m_vertexColor[neighbor] = Color::RED;
+                }
+            }
+            else
+            {
+                if (m_vertexColor[neighbor] == m_vertexColor[v])
+                {
+                    m_isTwoGraph = false;
+                }
+            }
+            _is_twoGraph(neighbor);
+        }
+        else
+        {
+            if (m_vertexColor[neighbor] == m_vertexColor[v])
+            {
+                m_isTwoGraph = false;
+            }
+        }
+    }
+
+}
