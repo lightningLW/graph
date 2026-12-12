@@ -24,16 +24,17 @@ set(CMAKE_CXX_EXTENSIONS OFF)   # 配套常用，很多人漏掉
 # !@指定 语言 标准
 
 # @指定 可执行文件
-add_executable(a
+add_executable(a.out
     ${PROJECT_SOURCE_DIR}/main.cpp
     ${PROJECT_SOURCE_DIR}/src/graph.cpp
     ${PROJECT_SOURCE_DIR}/src/weightedGraph.cpp
     ${PROJECT_SOURCE_DIR}/src/union_find.cpp
+    ${PROJECT_SOURCE_DIR}/src/undirectedGraph.cpp
 )
 # !@指定 可执行文件
 
 # @头文件路径
-target_include_directories(a
+target_include_directories(a.out
     PRIVATE                                                                     
         ${PROJECT_SOURCE_DIR}/include
         # ${PROJRECT_SOURCE_DIR}/third_party/include
