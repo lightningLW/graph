@@ -11,6 +11,7 @@
 #define __UNDIRECTEDGRAPH_H__
 
 #include <vector>
+#include <deque>
 
 class UndirectedGraph {
 private:
@@ -66,13 +67,68 @@ public:
     int size() const;
 
     /*
+     * @brief: 判断两个顶点是否连通
+     * @param int @b: 顶点b
+     * @param int @e: 顶点e
+     * @return bool: 是否连通
+    */
+    bool isConntected(int b, int e);
+
+    /*
+     * @brief: 获取指定顶点的邻接矩阵
+     * @param int @v: 顶点v
+     * @return std::vector<int>:
+    */
+    std::vector<int> neighbor(int v) const;
+
+    /*
+     * @brief: 删除指定边
+     * @param int @b: 边的一端b
+     * @param int @e: 边的一端e
+     * @return bool: 是否删除成功
+    */
+    bool removeEdge(int b, int e);
+
+    /*
      * @brief: DFS深度优先搜索
      * @param int @s: 起始顶点s
      * @return std::vector<int>: 返回以顶点s为起始的其他顶点的来时路
     */
     std::vector<int> DFS(int s);
 
-    //TODO: 广度优先搜索
+    /*
+     * @brief: 连通分量
+     * @return std::vector<std::vector<int>>: 外vector.size() 几个连通分量; 内vector具体连通分量的顶点
+    */
+    std::vector<std::vector<int>> getConntected();
+
+    /*
+     * @brief: 路径 顶点s->顶点e
+     * @param int @s: 顶点s
+     * @param int @e: 顶点e
+     * @return std::deque<int>: 具体路径
+    */
+    std::deque<int> path_DFS(int s, int v);
+
+    //TODO: 判定环(ignore)
+    /*
+     * @brief: 是否存在环
+    */
+    // bool isCycle();
+
+    //TODO: 广度优先搜索 BFS
+
+    //TODO:  路径b-->e
+    /*
+     * @brief: 路径 顶点s->顶点e
+     * @param int @s: 顶点s
+     * @param int @e: 顶点e
+     * @return std::deque<int>: 具体路径
+    */
+    std::deque<int> path_BFS(int s, int v);
+
+    //TODO: 是否是二分图 
+
 }; // !class UndirectedGraph
 
 #endif // !__UNDIRECTEDGRAPH_H__

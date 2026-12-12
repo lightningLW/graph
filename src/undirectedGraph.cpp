@@ -65,6 +65,13 @@ std::vector<int> UndirectedGraph::_dfsHelper(int s)
         if (m_visited[neighbor] == false)
         {
             m_vertexParent_DFS[neighbor] = s;
+            // for (auto _neighbor : m_adj[neighbor])
+            // {
+            //     if (_neighbor != s && m_visited[_neighbor] == true)
+            //     {
+            //         //MARK: 存在环的判定
+            //     }
+            // }
             _dfsHelper(neighbor);
         }
     }
@@ -95,3 +102,105 @@ int UndirectedGraph::size() const
 {
     return m_VertexCnt;
 }
+
+bool UndirectedGraph::isConntected(int b, int e)
+{
+    if (b < 0 || b >= m_VertexCnt || e < 0 || e >= m_VertexCnt)
+    {
+        return false;
+    }
+    _reset_visited();
+    _reset_vertexParent_DFS();
+    _dfsHelper(b);
+    if (m_visited[e] == true)
+    {
+        return true;
+    }
+    return false;
+}
+
+std::vector<int> UndirectedGraph::neighbor(int v) const
+{
+    if (v < 0 || v >= m_VertexCnt)
+    {
+        return std::vector<int>(0);
+    }
+    return m_adj[v];
+}
+
+bool UndirectedGraph::removeEdge(int b, int e)
+{
+    if (b < 0 || b >= m_VertexCnt || e < 0 || e >= m_VertexCnt)
+    {
+        return false;
+    }
+    if (isNeighbor(b, e) == false)
+    {
+        return false;
+    }
+    m_adj[b].erase(std::remove(m_adj[b].begin(), m_adj[b].end(), e), m_adj[b].end());
+    m_adj[e].erase(std::remove(m_adj[e].begin(), m_adj[e].end(), b), m_adj[e].end());
+    return true;
+}
+
+std::vector<std::vector<int>> UndirectedGraph::getConntected()
+{
+    _reset_visited();
+    _reset_vertexParent_DFS();
+    std::vector<std::vector<int>> result;
+    std::vector<bool> marked(m_VertexCnt, false);
+    for (int i = 0; i != m_VertexCnt; ++i)
+    {
+        if (m_visited[i] == false)
+        {
+            _dfsHelper(i);
+            std::vector<int> tmp;
+            for (int j = 0; j != m_VertexCnt; ++j)
+            {
+                // if (m_vertexParent_DFS[j] != j)
+                if (m_visited[j] == true && marked[j] == false)
+                {
+                    marked[j] = true;
+                    tmp.push_back(j);
+                }
+            }
+            result.push_back(tmp);
+        }
+    }
+    return result;
+}
+
+std::deque<int> UndirectedGraph::path_DFS(int s, int v)
+{
+    // _reset_visited();
+    // _reset_vertexParent_DFS();
+    // _dfsHelper(s);
+    if (isConntected(s, v) == false)
+    {
+        return std::deque<int>(0);
+    }
+    
+    std::deque<int> result;
+    int vertex = m_vertexParent_DFS[v];
+    result.push_front(v);
+    while (vertex != s)
+    {
+        result.push_front(vertex);
+        vertex = m_vertexParent_DFS[vertex];
+
+    }
+    result.push_front(s);
+    return result;
+}
+
+//TODO: 判定环 (ignore)
+// bool UndirectedGraph::isCycle()
+// {
+//     std::vector<std::vector<int>> connecteds = getConntected();
+//     for (int i = 0; i != connecteds.size(); ++i)
+//     {
+//         _reset_visited();
+//         _reset_vertexParent_DFS();
+//         _dfsHelper(connecteds[i][0]);
+//     }
+// }
