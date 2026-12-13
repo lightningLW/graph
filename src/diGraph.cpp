@@ -81,3 +81,31 @@ std::deque<int> DiGraph::path_DFS(int v, int w) const
         return std::deque<int>(0);
     }
 }
+
+std::vector<int> DiGraph::neighbor(int v) const
+{
+    return m_adj.at(v);
+}
+
+int DiGraph::vertexSize() const
+{
+    return m_vertexCnt;
+}
+
+int DiGraph::edgeSize() const
+{
+    return m_edgeCnt;
+}
+
+DiGraph DiGraph::reverse() const
+{
+    DiGraph neg_diGraph(m_vertexCnt);
+    for (int curVertex = 0; curVertex != m_vertexCnt; ++curVertex)
+    {
+        for (auto neighbor : m_adj.at(curVertex))
+        {
+            neg_diGraph.addEdge(neighbor, curVertex);
+        }
+    }
+    return neg_diGraph;
+}

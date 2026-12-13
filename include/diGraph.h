@@ -35,16 +35,27 @@ public:
     DiGraph(int vertexCnt = 0);
     ~DiGraph() = default;
 
-    //TODO: 反向图
+    /*
+     * @brief: 图的每一条边反转
+     * @return DiGraph: 图的副本
+    */
     DiGraph reverse() const;
 
-    //TODO: 顶点数
+    /*
+     * @brief: 图顶点数量
+    */
     int vertexSize() const;
 
-    //TODO: 边数
+    /*
+     * @brief: 图的边数量
+    */
     int edgeSize() const;
 
-    //TODO: 邻接顶点
+    /*
+     * @brief: 获取指定顶点的邻接顶点
+     * @param int @v: 顶点
+     * @return std::vector<int>:
+    */
     std::vector<int> neighbor(int v) const;
 
     /*
