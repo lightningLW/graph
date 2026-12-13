@@ -30,3 +30,54 @@ bool DiGraph::isNeighbor(int v, int w) const
     auto iter = std::find(m_adj.at(v).begin(), m_adj.at(v).end(), w);
     return !(iter == m_adj.at(v).end());
 }
+
+void DiGraph::_dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent) const
+{
+    if (visited.at(v))
+    {
+        return;
+    }
+    visited.at(v) = true;
+    if (parent.at(v) == -1)
+    {
+        parent.at(v) = v;
+    }
+    for (auto neighbor : m_adj.at(v))
+    {
+        if (!visited.at(neighbor))
+        {
+            parent.at(neighbor) = v;
+            _dfsHelper(neighbor, visited, parent);
+        }
+    }
+}
+
+std::vector<int> DiGraph::DFS(int v) const
+{
+    std::vector<bool> visited(m_vertexCnt, false);
+    std::vector<int> parent(m_vertexCnt, -1);
+    _dfsHelper(v, visited, parent);
+    return parent;
+}
+
+std::deque<int> DiGraph::path_DFS(int v, int w) const
+{
+    std::vector<int> vec = DFS(v);
+    std::deque<int> result;
+    int parentVertex = vec[w];
+    result.push_front(w);
+    while (parentVertex != -1 && parentVertex != vec[parentVertex] && parentVertex != v)
+    {
+        result.push_front(parentVertex);
+        parentVertex = vec[parentVertex];
+    }
+    if (parentVertex == v)
+    {
+        result.push_front(parentVertex);
+        return result;
+    }
+    else
+    {
+        return std::deque<int>(0);
+    }
+}
