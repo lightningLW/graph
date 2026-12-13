@@ -27,7 +27,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)   # 配套常用，很多人漏掉
 add_executable(a.out
     ${PROJECT_SOURCE_DIR}/main.cpp
     ${PROJECT_SOURCE_DIR}/src/graph.cpp
-    ${PROJECT_SOURCE_DIR}/src/weightedGraph.cpp
     ${PROJECT_SOURCE_DIR}/src/union_find.cpp
     ${PROJECT_SOURCE_DIR}/src/undirectedGraph.cpp
 )
