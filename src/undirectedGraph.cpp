@@ -13,10 +13,17 @@ UndirectedGraph::UndirectedGraph(int n) : m_VertexCnt(n)
 {
     m_adj.resize(m_VertexCnt);
     m_visited.resize(m_VertexCnt, false);
+    
     m_vertexParent_DFS.resize(m_VertexCnt);
     for (int i = 0; i != m_VertexCnt; ++i)
     {
         m_vertexParent_DFS[i] = i;
+    }
+
+    m_vertexParent_BFS.resize(m_VertexCnt);
+    for (int i = 0; i != m_VertexCnt; ++i)
+    {
+        m_vertexParent_BFS[i] = i;
     }
 }
 
@@ -78,6 +85,29 @@ std::vector<int> UndirectedGraph::_dfsHelper(int s)
     return m_vertexParent_DFS;
 }
 
+std::vector<int> UndirectedGraph::_bfsHelper(int s, std::deque<int>& vertex_que)
+{
+    if (vertex_que.empty() == true)
+    {
+        return m_vertexParent_BFS;
+    }
+    vertex_que.pop_front();
+    for (auto neighbor : m_adj[s])
+    {
+        if (m_visited[neighbor] == false)
+        {
+            vertex_que.push_back(neighbor);
+            m_vertexParent_BFS[neighbor] = s;
+            m_visited[neighbor] = true;
+        }
+    }
+    for (auto vertex: vertex_que)
+    {
+        _bfsHelper(vertex, vertex_que);
+    }
+    return m_vertexParent_BFS;
+}
+
 void UndirectedGraph::_reset_visited()
 {
     std::fill(m_visited.begin(), m_visited.end(), false);
@@ -88,6 +118,14 @@ void UndirectedGraph::_reset_vertexParent_DFS()
     for (int i = 0; i != m_VertexCnt; ++i)
     {
         m_vertexParent_DFS[i] = i;
+    }
+}
+
+void UndirectedGraph::_reset_vertexParent_BFS()
+{
+    for (int i = 0; i != m_VertexCnt; ++i)
+    {
+        m_vertexParent_BFS[i] = i;
     }
 }
 
@@ -191,6 +229,16 @@ std::deque<int> UndirectedGraph::path_DFS(int s, int v)
     }
     result.push_front(s);
     return result;
+}
+
+std::vector<int> UndirectedGraph::BFS(int s)
+{
+    _reset_visited();
+    _reset_vertexParent_BFS();
+    std::deque<int> vertex_que;
+    vertex_que.push_front(s);
+    m_visited[s] = true;
+    return _bfsHelper(s, vertex_que);
 }
 
 //TODO: 判定环 (ignore)

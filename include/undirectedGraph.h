@@ -19,6 +19,7 @@ private:
     std::vector<std::vector<int>> m_adj;        //邻接矩阵
     std::vector<bool> m_visited;                //是否被访问
     std::vector<int> m_vertexParent_DFS;        //当以某个顶点深度优先搜索时, 连通分量中的顶点的父顶点(来时路)
+    std::vector<int> m_vertexParent_BFS;        //当以某个顶点广度优先搜索时, 连通分量中的顶点的父顶点(来时路)
 
     /*
      * @brief: DFS深度优先搜索 辅助函数
@@ -36,6 +37,19 @@ private:
      * @brief: 重置m_vertexParent_DFS为初始状态
     */
     void _reset_vertexParent_DFS();
+
+    /*
+     * @brief: 重置m_vertexParent_BFS为初始状态
+    */
+    void _reset_vertexParent_BFS();
+
+    /*
+     * @brief: 广度优先搜索 协助
+     * @param int @s: 广度优先搜索的起始顶点
+     * @param std::deque<int>& @vertex_que: 待处理顶点的队列
+     * @return std::vector<int>: 返回以顶点s为起始的其他顶点的来时路
+    */
+    std::vector<int> _bfsHelper(int s, std::deque<int>& vertex_que);
 public:
     /*
      * @brief: 构造函数
@@ -116,7 +130,12 @@ public:
     */
     // bool isCycle();
 
-    //TODO: 广度优先搜索 BFS
+    /*
+     * @brief: BFS广度优先搜索
+     * @param int @s: 起始顶点s
+     * @return std::vector<int>: 返回以顶点s为起始的其他顶点的来时路
+    */
+    std::vector<int> BFS(int s);
 
     //TODO:  路径b-->e
     /*
