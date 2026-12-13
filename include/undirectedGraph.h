@@ -126,12 +126,6 @@ public:
     */
     std::deque<int> path_DFS(int s, int v);
 
-    //TODO: 判定环(ignore)
-    /*
-     * @brief: 是否存在环
-    */
-    // bool isCycle();
-
     /*
      * @brief: BFS广度优先搜索
      * @param int @s: 起始顶点s

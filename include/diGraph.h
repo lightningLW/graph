@@ -24,6 +24,7 @@ private:
      * @param int @v: 顶点v为起始顶点
      * @param std::vector<bool>& @visited: 是否被访问
      * @param std::vector<int>& @parent: 对应索引的来时路
+     * @note: @parent出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
     */
     void _dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent) const;
 
@@ -74,9 +75,10 @@ public:
     void addEdge(int v, int w);
 
     /*
-     * @brief: 以顶点@v为起始点, 深度优先搜索 
+     * @brief: 以顶点@v为起始点, 深度优先搜索; 从顶点v出发的所有可达顶点
      * @param int @v: 起始点
-     * @return std::vector<int>: 索引所对应的父节点
+     * @return std::vector<int>: 索引所对应的父顶点
+     * @note: 出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
     */
     std::vector<int> DFS(int v) const;
 
