@@ -25,6 +25,9 @@ UndirectedGraph::UndirectedGraph(int n) : m_VertexCnt(n)
     {
         m_vertexParent_BFS[i] = i;
     }
+
+    m_twoGraphHelper.resize(m_VertexCnt, 0);
+    m_isTwoGraph = true;            //假设初始图是二分图
 }
 
 bool UndirectedGraph::addEdge(int v, int s)
@@ -99,6 +102,15 @@ std::vector<int> UndirectedGraph::_bfsHelper(int s, std::deque<int>& vertex_que)
             vertex_que.push_back(neighbor);
             m_vertexParent_BFS[neighbor] = s;
             m_visited[neighbor] = true;
+            m_twoGraphHelper[neighbor] = -m_twoGraphHelper[s];
+        }
+        else        //邻居节点已经被访问了
+        {
+            if (m_twoGraphHelper[neighbor] == m_twoGraphHelper[s])
+            {
+                //就不是二分图
+                m_isTwoGraph = false;
+            }
         }
     }
     for (auto vertex: vertex_que)
@@ -261,6 +273,26 @@ std::deque<int> UndirectedGraph::path_BFS(int s, int v)
     {
         return std::deque<int>(0);
     }
+}
+
+bool UndirectedGraph::isTwoGraph()
+{
+    _reset_visited();
+    _reset_vertexParent_BFS();
+    m_isTwoGraph = true;
+    std::fill(m_twoGraphHelper.begin(), m_twoGraphHelper.end(), 0);
+    std::deque<int> que;
+    for (int i = 0; i != m_VertexCnt; ++i)
+    {
+        if (m_visited[i] == false)
+        {
+            que.push_front(i);
+            m_visited[i] = true;
+            m_twoGraphHelper[i] = -1;
+            _bfsHelper(i, que);
+        }
+    }
+    return m_isTwoGraph;
 }
 
 //TODO: 判定环 (ignore)

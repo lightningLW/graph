@@ -20,6 +20,8 @@ private:
     std::vector<bool> m_visited;                //是否被访问
     std::vector<int> m_vertexParent_DFS;        //当以某个顶点深度优先搜索时, 连通分量中的顶点的父顶点(来时路)
     std::vector<int> m_vertexParent_BFS;        //当以某个顶点广度优先搜索时, 连通分量中的顶点的父顶点(来时路)
+    std::vector<int> m_twoGraphHelper;          //基于广度优先搜索, 辅助判断是否是二分图 0为染色; -1/1是两种染色状态.
+    bool m_isTwoGraph;
 
     /*
      * @brief: DFS深度优先搜索 辅助函数
@@ -137,7 +139,6 @@ public:
     */
     std::vector<int> BFS(int s);
 
-    //TODO:  路径b-->e
     /*
      * @brief: 路径 顶点s->顶点e
      * @param int @s: 顶点s
@@ -146,7 +147,7 @@ public:
     */
     std::deque<int> path_BFS(int s, int v);
 
-    //TODO: 是否是二分图 
+    bool isTwoGraph();
 
 }; // !class UndirectedGraph
 

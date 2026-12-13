@@ -37,10 +37,21 @@ int main()
     //     std::cout << std::endl;
     // }
 
+    graph.removeEdge(3, 1);
     std::deque<int> que = graph.path_BFS(5, 1);
     for (auto it : que)
     {
         std::cout << it << " ";
+    }
+
+    graph.removeEdge(4, 2);
+    if (graph.isTwoGraph() == true)
+    {
+        std::cout << "\n" << "二分图, YES!" << std::endl;
+    }
+    else
+    {
+        std::cout << "\n" << "二分图, No!" << std::endl;
     }
 #endif       //@无向无权图
 
