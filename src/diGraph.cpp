@@ -64,7 +64,7 @@ std::deque<int> DiGraph::path_DFS(int v, int w) const
 {
     std::vector<int> vec = DFS(v);
     int parentVertex = vec[w];              //如果不可达w, 那么w的父顶点应该为-1
-    
+
     std::deque<int> result;
     result.push_front(w);
     //TODO: 待验证, 判断是否可达
