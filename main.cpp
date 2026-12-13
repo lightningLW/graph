@@ -1,11 +1,10 @@
 #include <iostream>
 #include "graph.h"
-#include "weightedGraph.h"
 #include "undirectedGraph.h"
 
 int main()
 {
-#if 1       //@无向无权图
+#if 0       //@无向无权图
 
     UndirectedGraph graph(8);
     graph.addEdge(5, 4);
@@ -54,6 +53,10 @@ int main()
         std::cout << "\n" << "二分图, No!" << std::endl;
     }
 #endif       //@无向无权图
+
+#if 1       //@有向图
+
+#endif      //!@有向图
 
     return 0;
 }

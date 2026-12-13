@@ -29,6 +29,7 @@ add_executable(a.out
     ${PROJECT_SOURCE_DIR}/src/graph.cpp
     ${PROJECT_SOURCE_DIR}/src/union_find.cpp
     ${PROJECT_SOURCE_DIR}/src/undirectedGraph.cpp
+    ${PROJECT_SOURCE_DIR}/src/diGraph.cpp
 )
 # !@指定 可执行文件
 
