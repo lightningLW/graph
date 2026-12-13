@@ -17,7 +17,7 @@ int main()
     graph.addEdge(1, 6);
     graph.addEdge(0, 7);
 
-    std::vector<int> vec = graph.BFS(5);
+    // std::vector<int> vec = graph.BFS(5);
 
     // for (int i = 0; i != graph.size(); ++i)
     // {
@@ -37,11 +37,11 @@ int main()
     //     std::cout << std::endl;
     // }
 
-    // std::deque<int> que = graph.path_DFS(6, 3);
-    // for (auto it : que)
-    // {
-    //     std::cout << it << " ";
-    // }
+    std::deque<int> que = graph.path_BFS(5, 1);
+    for (auto it : que)
+    {
+        std::cout << it << " ";
+    }
 #endif       //@无向无权图
 
     return 0;

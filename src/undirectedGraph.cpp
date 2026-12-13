@@ -13,7 +13,7 @@ UndirectedGraph::UndirectedGraph(int n) : m_VertexCnt(n)
 {
     m_adj.resize(m_VertexCnt);
     m_visited.resize(m_VertexCnt, false);
-    
+
     m_vertexParent_DFS.resize(m_VertexCnt);
     for (int i = 0; i != m_VertexCnt; ++i)
     {
@@ -239,6 +239,28 @@ std::vector<int> UndirectedGraph::BFS(int s)
     vertex_que.push_front(s);
     m_visited[s] = true;
     return _bfsHelper(s, vertex_que);
+}
+
+std::deque<int> UndirectedGraph::path_BFS(int s, int v)
+{
+    BFS(s);
+    std::deque<int> result;
+    int vertex = v;
+    while (m_vertexParent_BFS[vertex] != vertex && vertex != s)
+    {
+        result.push_front(vertex);
+        vertex = m_vertexParent_BFS[vertex];
+    }
+
+    if (vertex == s)
+    {
+        result.push_front(vertex);
+        return result;
+    }
+    else
+    {
+        return std::deque<int>(0);
+    }
 }
 
 //TODO: 判定环 (ignore)
