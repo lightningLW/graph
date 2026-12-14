@@ -57,27 +57,32 @@ int main()
 
 #if 1       //@有向图
 
-    DiGraph gp(4);
-    gp.addEdge(0, 1);
+    DiGraph gp(7);
     gp.addEdge(0, 2);
-    gp.addEdge(0, 3);
-    gp.addEdge(3, 1);
+    gp.addEdge(1, 3);
+    gp.addEdge(2, 3);
+    gp.addEdge(2, 4);
+    gp.addEdge(2, 5);
+    gp.addEdge(2, 6);
     gp.addEdge(3, 2);
-    // gp.addEdge(1, 4);
-    // gp.addEdge(2, 3);
-    // gp.addEdge(6, 3);
-    // gp.addEdge(3, 5);
-    // gp.addEdge(6, 7);
+    gp.addEdge(3, 1);
+    gp.addEdge(3, 5);
+    gp.addEdge(4, 5);
+    gp.addEdge(4, 2);
+    gp.addEdge(5, 4);
+    gp.addEdge(5, 2);
+    gp.addEdge(5, 3);
+    gp.addEdge(6, 1);
 
-    // DiGraph other = gp.reverse();
-    //
+    DiGraph reverseGraph = gp.reverse();
+
     // std::vector<int> vec = other.neighbor(3);
     // for (int i = 0; i != vec.size(); ++i)
     // {
     //     std::cout << vec.at(i) << std::endl;
     // }
 
-    std::deque<int> que = gp.path_DFS(0, 3);
+    std::deque<int> que = gp.path_DFS(5, 0);
     for (auto i : que)
     {
         std::cout << i << "-->";

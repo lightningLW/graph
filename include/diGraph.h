@@ -12,6 +12,7 @@
 
 #include <vector>
 #include <deque>
+#include <set>
 
 class DiGraph {
 private:
@@ -81,6 +82,24 @@ public:
      * @note: 出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
     */
     std::vector<int> DFS(int v) const;
+    
+    //TODO: 顶点集合中每个顶点可达的顶点
+    /*
+     * @brief: 以顶点@v为起始点, 深度优先搜索; 从顶点v出发的所有可达顶点
+     * @param int @v: 起始点
+     * @return std::vector<int>: 索引所对应的父顶点
+     * @note: 出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
+    */
+    std::vector<int> DFS(std::set<int> vertexs) const;
+
+    //TODO: 广度优先搜索 BFS
+    /*
+     * @brief: 以顶点@v为起始点, 深度优先搜索; 从顶点v出发的所有可达顶点
+     * @param int @v: 起始点
+     * @return std::vector<int>: 索引所对应的父顶点
+     * @note: 出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
+    */
+    std::vector<int> BFS(int v) const;
 
     /*
      * @brief: v-->w的顶点路径
