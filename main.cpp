@@ -88,11 +88,19 @@ int main()
     //     std::cout << i << "-->";
     // }
 
-    std::vector<int> parent = gp.BFS(0);
-    for (int i = 0; i != gp.vertexSize(); ++i)
-    {
-        std::cout << "[" << i << "]" << parent.at(i) << std::endl;
-    }
+    // std::vector<int> parent = gp.BFS(0);
+    // for (int i = 0; i != gp.vertexSize(); ++i)
+    // {
+    //     std::cout << "[" << i << "]" << parent.at(i) << std::endl;
+    // }
+
+    // std::set<int> vs{0, 1, };
+    // std::set<int> re = gp.DFS(vs);
+    //
+    // for (auto vertex : re)
+    // {
+    //     std::cout << vertex << std::endl;
+    // }
 
 #endif      //!@有向图
 

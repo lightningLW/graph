@@ -60,6 +60,32 @@ std::vector<int> DiGraph::DFS(int v) const
     return parent;
 }
 
+std::set<int> DiGraph::DFS(const std::set<int>& vertexs) const
+{
+    std::set<int> result;
+    for (int vertex = 0; vertex != m_vertexCnt; ++vertex)
+    {
+        result.insert(vertex);
+    }
+
+    std::vector<std::vector<int>> parents;
+    for (auto iter = vertexs.begin(); iter != vertexs.end(); ++iter)
+    {
+        parents.push_back(DFS(*iter));
+    }
+    for (auto parent : parents)
+    {
+        for (int curVertex = 0; curVertex != m_vertexCnt; ++curVertex)
+        {
+            if (parent.at(curVertex) == -1)
+            {
+                result.erase(curVertex);
+            }
+        }
+    }
+    return result;
+}
+
 std::deque<int> DiGraph::path_DFS(int v, int w) const
 {
     std::vector<int> vec = DFS(v);

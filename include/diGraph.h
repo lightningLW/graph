@@ -92,14 +92,12 @@ public:
     */
     std::vector<int> DFS(int v) const;
     
-    //TODO: 顶点集合中每个顶点可达的顶点
     /*
-     * @brief: 以顶点@v为起始点, 深度优先搜索; 从顶点v出发的所有可达顶点
-     * @param int @v: 起始点
-     * @return std::vector<int>: 索引所对应的父顶点
-     * @note: 出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
+     * @brief: 集合中顶点都可达的顶点集合
+     * @param const std::set<int > @vertexs: 顶点集合
+     * @return std::set<int>: 可达顶点集合
     */
-    std::vector<int> DFS(std::set<int> vertexs) const;
+    std::set<int> DFS(const std::set<int>& vertexs) const;
 
     /*
      * @brief: 以顶点@v为起始点, 广度优先搜索; 从顶点v出发的所有可达顶点
