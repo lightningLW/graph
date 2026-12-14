@@ -67,8 +67,7 @@ std::deque<int> DiGraph::path_DFS(int v, int w) const
 
     std::deque<int> result;
     result.push_front(w);
-    //TODO: 待验证, 判断是否可达
-    // while (parentVertex != -1 && parentVertex != vec[parentVertex] && parentVertex != v)
+
     while (parentVertex != -1 && parentVertex != v)
     {
         result.push_front(parentVertex);
