@@ -112,3 +112,43 @@ DiGraph DiGraph::reverse() const
     }
     return neg_diGraph;
 }
+
+void DiGraph::_bfsHelper(int v, std::vector<bool>& visited, std::deque<int>& queHelper, std::vector<int>& parent) const
+{
+    if (visited.at(v) == true)
+    {
+        return;
+    }
+    if (parent.at(v) == -1)
+    {
+        parent.at(v) = v;
+    }
+    visited.at(v) = true;
+    queHelper.pop_front();
+
+    for (auto neighbor_out : m_adj.at(v))
+    {
+        if (visited.at(neighbor_out) == false && parent.at(neighbor_out) == -1)
+        {
+            parent.at(neighbor_out) = v;
+            queHelper.push_back(neighbor_out);
+        }
+    }
+
+    for (auto vertex_que : queHelper)
+    {
+        _bfsHelper(vertex_que, visited, queHelper, parent);
+    }
+}
+
+std::vector<int> DiGraph::BFS(int v) const
+{
+    std::vector<bool> visited(m_vertexCnt, false);
+    std::deque<int> queHelper;
+    std::vector<int> parent(m_vertexCnt, -1);
+
+    queHelper.push_back(v);
+    _bfsHelper(v, visited, queHelper, parent);
+
+    return parent;
+}

@@ -82,10 +82,16 @@ int main()
     //     std::cout << vec.at(i) << std::endl;
     // }
 
-    std::deque<int> que = gp.path_DFS(5, 0);
-    for (auto i : que)
+    // std::deque<int> que = gp.path_DFS(5, 0);
+    // for (auto i : que)
+    // {
+    //     std::cout << i << "-->";
+    // }
+
+    std::vector<int> parent = gp.BFS(0);
+    for (int i = 0; i != gp.vertexSize(); ++i)
     {
-        std::cout << i << "-->";
+        std::cout << "[" << i << "]" << parent.at(i) << std::endl;
     }
 
 #endif      //!@有向图
