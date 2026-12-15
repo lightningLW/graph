@@ -38,6 +38,9 @@ private:
      * @note: @parent出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
     */
     void _bfsHelper(int v, std::vector<bool>& visited, std::deque<int>& queHelper, std::vector<int>& parent) const;
+
+    //TODO: 是否存在环
+    bool _isCycle() const;
 public:
     /*
      * @brief: 构造函数
@@ -68,6 +71,9 @@ public:
      * @return bool
     */
     bool isArrive(int v) const;
+
+    //TODO: 是否是有向无环图
+    bool isDAG() const;
 
     /*
      * @brief: 获取指定顶点的邻接顶点(出度)
@@ -121,5 +127,11 @@ public:
      * @return std::deque<int>: v-->w的顶点路径队列
     */
     std::deque<int> path_DFS(int v, int w) const;
+
+    //TODO: DFS前序
+    //TODO: DFS后序
+    //TODO: DFS逆后序 拓扑序列
+    //TODO: BFS 拓扑序列
+
 };   //!class DiGraph
 #endif // !__DIGRAPH_H__

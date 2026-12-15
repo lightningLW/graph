@@ -57,22 +57,23 @@ int main()
 
 #if 1       //@有向图
 
-    DiGraph gp(7);
-    gp.addEdge(0, 2);
-    gp.addEdge(1, 3);
-    gp.addEdge(2, 3);
-    gp.addEdge(2, 4);
-    gp.addEdge(2, 5);
-    gp.addEdge(2, 6);
-    gp.addEdge(3, 2);
-    gp.addEdge(3, 1);
-    gp.addEdge(3, 5);
-    gp.addEdge(4, 5);
-    gp.addEdge(4, 2);
+    //参考书的371 图4.2.7
+    DiGraph gp(13);
+    gp.addEdge(0, 5);
+    gp.addEdge(0, 1);
+    gp.addEdge(0, 6);
     gp.addEdge(5, 4);
-    gp.addEdge(5, 2);
-    gp.addEdge(5, 3);
-    gp.addEdge(6, 1);
+    gp.addEdge(6, 4);
+    gp.addEdge(6, 9);
+    gp.addEdge(9, 11);
+    gp.addEdge(9, 12);
+    gp.addEdge(9, 10);
+    gp.addEdge(11, 12);
+    gp.addEdge(8, 7);
+    gp.addEdge(7, 6);
+    gp.addEdge(2, 0);
+    gp.addEdge(2, 3);
+    gp.addEdge(3, 5);;
 
     DiGraph reverseGraph = gp.reverse();
 
