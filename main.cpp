@@ -76,6 +76,15 @@ int main()
 
     DiGraph reverseGraph = gp.reverse();
 
+    // if (gp.isArrive(6) == true)
+    // {
+    //     std::cout << "可达!" << std::endl;
+    // }
+    // else
+    // {
+    //     std::cout << "不可达!" << std::endl;
+    // }
+
     // std::vector<int> vec = other.neighbor(3);
     // for (int i = 0; i != vec.size(); ++i)
     // {

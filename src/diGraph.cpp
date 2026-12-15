@@ -125,6 +125,13 @@ int DiGraph::edgeSize() const
     return m_edgeCnt;
 }
 
+bool DiGraph::isArrive(int v) const
+{
+    //就是判断一个顶点是否存在 入度
+    DiGraph reverseGraph = reverse();
+    return !(reverseGraph.neighbor(v).empty() == true);
+}
+
 DiGraph DiGraph::reverse() const
 {
     DiGraph neg_diGraph(m_vertexCnt);

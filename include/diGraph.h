@@ -63,6 +63,13 @@ public:
     int edgeSize() const;
 
     /*
+     * @brief: 判断顶点是否可达
+     * @param int @v: 顶点
+     * @return bool
+    */
+    bool isArrive(int v) const;
+
+    /*
      * @brief: 获取指定顶点的邻接顶点(出度)
      * @param int @v: 顶点
      * @return std::vector<int>:
