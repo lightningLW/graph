@@ -138,8 +138,11 @@ public:
     std::deque<int> path_DFS(int v, int w) const;
 
     //TODO: DFS前序
+    std::vector<int> DepthFirstSearch_pre();
     //TODO: DFS后序
+    std::vector<int> DepthFirstSearch_post();
     //TODO: DFS逆后序 拓扑序列
+    std::vector<int> DepthFirstSearch_reversePost();
 
     /*
      * @brief: Kahn算法: 广度优先搜索思想 获取拓扑序列
