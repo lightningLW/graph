@@ -40,9 +40,6 @@ private:
     */
     void _bfsHelper(int v, std::vector<bool>& visited, std::deque<int>& queHelper, std::vector<int>& parent) const;
 
-    //TODO: 是否存在环
-    bool _isCycle() const;
-
     /*
      * @brief: Kahn算法的辅助函数
      * @param std::vector<int>& @inDegree: 索引对应的顶点的入度
