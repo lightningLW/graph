@@ -76,7 +76,11 @@ int main()
     gp.addEdge(3, 5);
 
     //Kahn 算法求拓扑序列
-    std::vector<int>  vec = gp.topologicalSortKahn();
+    // std::vector<int>  vec = gp.topologicalSortKahn();
+
+    //深度优先搜索 逆后序
+    std::vector<int> vec = gp.DepthFirstSearch_reversePost();
+
     for (auto vertex : vec)
     {
         std::cout << vertex << "-->";

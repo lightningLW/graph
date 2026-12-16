@@ -31,7 +31,8 @@ bool DiGraph::isNeighbor(int v, int w) const
     return !(iter == m_adj.at(v).end());
 }
 
-void DiGraph::_dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent) const
+// void DiGraph::_dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent) const
+void DiGraph::_dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent, std::vector<int>& vertexSeq, bool isPre) const
 {
     if (visited.at(v))
     {
@@ -42,13 +43,21 @@ void DiGraph::_dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& pa
     {
         parent.at(v) = v;
     }
+    if (isPre)
+    {
+        vertexSeq.push_back(v);
+    }
     for (auto neighbor : m_adj.at(v))
     {
         if (!visited.at(neighbor))
         {
             parent.at(neighbor) = v;
-            _dfsHelper(neighbor, visited, parent);
+            _dfsHelper(neighbor, visited, parent, vertexSeq, isPre);
         }
+    }
+    if (!isPre)
+    {
+        vertexSeq.push_back(v);
     }
 }
 
@@ -56,7 +65,8 @@ std::vector<int> DiGraph::DFS(int v) const
 {
     std::vector<bool> visited(m_vertexCnt, false);
     std::vector<int> parent(m_vertexCnt, -1);
-    _dfsHelper(v, visited, parent);
+    std::vector<int> vertexSeq;
+    _dfsHelper(v, visited, parent, vertexSeq);
     return parent;
 }
 
@@ -250,4 +260,58 @@ bool DiGraph::isDAG() const
     std::vector<int> result;
     _topologicalSortKahnHelper(inDegree, que_inDegree_0, result);
     return !(result.size() < m_vertexCnt);
+}
+
+std::vector<int> DiGraph::DepthFirstSearch_pre() const
+{
+    std::vector<bool> visited(m_vertexCnt, false);
+    std::vector<int> parent(m_vertexCnt, -1);
+    std::vector<int> vertexSeq;
+    for (int v = 0; v != m_vertexCnt; ++v)
+    {
+        if (visited.at(v) == false)
+        {
+            _dfsHelper(v, visited, parent, vertexSeq, true);
+        }
+    }
+    return vertexSeq;
+}
+
+std::vector<int> DiGraph::DepthFirstSearch_post() const
+{
+    std::vector<bool> visited(m_vertexCnt, false);
+    std::vector<int> parent(m_vertexCnt, -1);
+    std::vector<int> vertexSeq;
+    for (int v = 0; v != m_vertexCnt; ++v)
+    {
+        if (visited.at(v) == false)
+        {
+            _dfsHelper(v, visited, parent, vertexSeq, false);
+        }
+    }
+    return vertexSeq;
+}
+
+std::vector<int> DiGraph::DepthFirstSearch_reversePost() const
+{
+    if (isDAG() == false)
+    {
+        return std::vector<int>(0); 
+    }
+    std::vector<bool> visited(m_vertexCnt, false);
+    std::vector<int> parent(m_vertexCnt, -1);
+    std::vector<int> vertexSeq;
+    for (int v = 0; v != m_vertexCnt; ++v)
+    {
+        if (visited.at(v) == false)
+        {
+            _dfsHelper(v, visited, parent, vertexSeq, false);
+        }
+    }
+    std::vector<int> result;
+    for (auto iter = vertexSeq.rbegin(); iter != vertexSeq.rend(); ++iter)
+    {
+        result.push_back(*iter);
+    }
+    return result;
 }

@@ -26,9 +26,11 @@ private:
      * @param int @v: 顶点v为起始顶点
      * @param std::vector<bool>& @visited: 是否被访问
      * @param std::vector<int>& @parent: 对应索引的来时路
+     * @param std::vector<int>& @vertexSeq: 顶点序列, 根据前序/后序 
+     * @param bool @isPre: 对应索引的来时路
      * @note: @parent出发顶点的父顶点为本身, 不可达顶点的父顶点标记为-1 
     */
-    void _dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent) const;
+    void _dfsHelper(int v, std::vector<bool>& visited, std::vector<int>& parent, std::vector<int>& vertexSeq, bool isPre = true) const;
 
     /*
      * @brief: 广度优先搜索的辅助函数
@@ -137,12 +139,24 @@ public:
     */
     std::deque<int> path_DFS(int v, int w) const;
 
-    //TODO: DFS前序
-    std::vector<int> DepthFirstSearch_pre();
-    //TODO: DFS后序
-    std::vector<int> DepthFirstSearch_post();
-    //TODO: DFS逆后序 拓扑序列
-    std::vector<int> DepthFirstSearch_reversePost();
+    /*
+     * @brief: 获取深度优先搜索下的顶点序列 ---- 前序
+     * @return std::vector<int>: 返回结果
+    */
+    std::vector<int> DepthFirstSearch_pre() const;
+
+    /*
+     * @brief: 获取深度优先搜索下的顶点序列 ---- 后序
+     * @return std::vector<int>: 返回结果
+    */
+    std::vector<int> DepthFirstSearch_post() const;
+
+    /*
+     * @brief: 获取深度优先搜索下的顶点序列 ---- 逆后序
+     * @return std::vector<int>: 返回结果
+     * @note: 逆后序即为topological序列
+    */
+    std::vector<int> DepthFirstSearch_reversePost() const;
 
     /*
      * @brief: Kahn算法: 广度优先搜索思想 获取拓扑序列
