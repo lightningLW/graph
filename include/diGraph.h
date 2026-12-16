@@ -165,5 +165,14 @@ public:
     */
     std::vector<int> topologicalSortKahn() const;
 
+    //TODO: 两个顶点v, w 是 强连通的吗
+    bool stronglyConnected(int v, int w) const;
+
+    //TODO: 强连通分量的总数
+    int stronglyConnectedCnt() const;
+
+    //TODO: 顶点v 所在的强连通分量的编号
+    int stronglyConnectedID(int v) const;
+
 };   //!class DiGraph
 #endif // !__DIGRAPH_H__
