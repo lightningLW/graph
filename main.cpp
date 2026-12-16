@@ -73,9 +73,25 @@ int main()
     gp.addEdge(7, 6);
     gp.addEdge(2, 0);
     gp.addEdge(2, 3);
-    gp.addEdge(3, 5);;
+    gp.addEdge(3, 5);
 
-    DiGraph reverseGraph = gp.reverse();
+    //Kahn 算法求拓扑序列
+    std::vector<int>  vec = gp.topologicalSortKahn();
+    for (auto vertex : vec)
+    {
+        std::cout << vertex << "-->";
+    }
+
+    if (gp.isDAG())
+    {
+        std::cout << "有向无环图" << std::endl;
+    }
+    else
+    {
+        std::cout << "有向有环图" << std::endl;
+    }
+
+    // DiGraph reverseGraph = gp.reverse();
 
     // if (gp.isArrive(6) == true)
     // {

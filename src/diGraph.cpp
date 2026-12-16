@@ -184,3 +184,70 @@ std::vector<int> DiGraph::BFS(int v) const
 
     return parent;
 }
+
+std::vector<int> DiGraph::topologicalSortKahn() const
+{
+    //获取每个顶点的入度
+    DiGraph reverseGP = reverse();
+    std::vector<int> inDegree(m_vertexCnt, 0);
+    std::queue<int> que_inDegree_0;
+    for (int vertex = 0; vertex != m_vertexCnt; ++vertex)
+    {
+        int tmp = reverseGP.neighbor(vertex).size();
+        inDegree.at(vertex) = tmp;
+        //将入度为零的顶点加入队列
+        if (tmp == 0)
+        {
+            que_inDegree_0.push(vertex);
+        }
+    }
+    std::vector<int> result;
+    _topologicalSortKahnHelper(inDegree, que_inDegree_0, result);
+    if (result.size() < m_vertexCnt)
+    {
+        result.clear();
+    }
+    return result;
+}
+
+void DiGraph::_topologicalSortKahnHelper(std::vector<int>& inDegree, std::queue<int>& que_inDegree_0, std::vector<int>& result) const
+{
+    if (que_inDegree_0.empty())
+    {
+        return;
+    }
+    int curVertex = que_inDegree_0.front();
+    que_inDegree_0.pop();
+    result.push_back(curVertex);
+    for (int neighbor : neighbor(curVertex))
+    {
+        inDegree.at(neighbor) -= 1;
+        if (inDegree.at(neighbor) == 0)
+        {
+            que_inDegree_0.push(neighbor);
+        }
+    }
+    _topologicalSortKahnHelper(inDegree, que_inDegree_0, result);
+}
+
+bool DiGraph::isDAG() const
+{
+    //获取每个顶点的入度
+    DiGraph reverseGP = reverse();
+    std::vector<int> inDegree(m_vertexCnt, 0);
+    std::queue<int> que_inDegree_0;
+    for (int vertex = 0; vertex != m_vertexCnt; ++vertex)
+    {
+        int tmp = reverseGP.neighbor(vertex).size();
+        inDegree.at(vertex) = tmp;
+        //将入度为零的顶点加入队列
+        if (tmp == 0)
+        {
+            que_inDegree_0.push(vertex);
+        }
+    }
+
+    std::vector<int> result;
+    _topologicalSortKahnHelper(inDegree, que_inDegree_0, result);
+    return !(result.size() < m_vertexCnt);
+}

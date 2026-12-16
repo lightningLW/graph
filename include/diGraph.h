@@ -13,6 +13,7 @@
 #include <vector>
 #include <deque>
 #include <set>
+#include <queue>
 
 class DiGraph {
 private:
@@ -41,6 +42,14 @@ private:
 
     //TODO: 是否存在环
     bool _isCycle() const;
+
+    /*
+     * @brief: Kahn算法的辅助函数
+     * @param std::vector<int>& @inDegree: 索引对应的顶点的入度
+     * @param std::queue<int>& que_inDegree_0: 初始状态下, 入度为0的顶点队列
+     * @param std::vector<int>& @result: 拓扑序列
+    */
+    void _topologicalSortKahnHelper(std::vector<int>& inDegree, std::queue<int>& que_inDegree_0, std::vector<int>& result) const;
 public:
     /*
      * @brief: 构造函数
@@ -72,7 +81,10 @@ public:
     */
     bool isArrive(int v) const;
 
-    //TODO: 是否是有向无环图
+    /*
+     * @brief: 判断是否是有向无环图
+     * return bool: true: 有向无环图; false: 存在环
+    */
     bool isDAG() const;
 
     /*
@@ -131,7 +143,13 @@ public:
     //TODO: DFS前序
     //TODO: DFS后序
     //TODO: DFS逆后序 拓扑序列
-    //TODO: BFS 拓扑序列
+
+    /*
+     * @brief: Kahn算法: 广度优先搜索思想 获取拓扑序列
+     * @return std::vector<int>: 拓扑序列
+     * @note: 如果存在环, return empty vector
+    */
+    std::vector<int> topologicalSortKahn() const;
 
 };   //!class DiGraph
 #endif // !__DIGRAPH_H__
