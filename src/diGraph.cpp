@@ -13,7 +13,7 @@ DiGraph::DiGraph(int vertexCnt) : m_vertexCnt(vertexCnt)
 {
     m_adj.resize(m_vertexCnt);
     m_edgeCnt = 0;
-    m_componentCnt = -1;
+    m_componentCnt = 0;
     m_componentID.resize(m_vertexCnt, -1);
 }
 
@@ -316,4 +316,56 @@ std::vector<int> DiGraph::DepthFirstSearch_reversePost() const
         result.push_back(*iter);
     }
     return result;
+}
+
+void DiGraph::_StronglyConnectedComponentHelper_kosaraju()
+{
+    //第一次原图DFS, 遍历所有顶点, 依次将最深的顶点压入栈, 没有出度
+    std::vector<int> vecQue = DepthFirstSearch_post();
+    std::stack<int> stk;
+    for (auto vertex : vecQue)
+    {
+        stk.push(vertex);
+    }
+
+    //第二次逆图DFS, 根据原图的DFS的stack的顺序遍历顶点
+    std::vector<bool> visited(m_vertexCnt, false);
+    DiGraph reverseGp = reverse();
+    while (!stk.empty())
+    {
+        int vertex = stk.top();
+        if (visited.at(vertex) == false)
+        {
+            ++m_componentCnt;
+            reverseGp._dfsHelper_kosaraju(vertex, visited, m_componentCnt - 1);
+        }
+        stk.pop();
+    }
+    m_componentID = reverseGp.m_componentID;
+}
+
+void DiGraph::_dfsHelper_kosaraju(int v, std::vector<bool>& visited, int componentID)
+{
+    if (visited.at(v))
+    {
+        return;
+    }
+    visited.at(v) = true;
+    m_componentID.at(v) = componentID;
+    for (auto neighbor : m_adj.at(v))
+    {
+        if (!visited.at(neighbor))
+        {
+            _dfsHelper_kosaraju(neighbor, visited, componentID);
+        }
+    }
+}
+
+std::vector<int> DiGraph::getComponentNUM()
+{
+    if (m_componentCnt == 0)
+    {
+        _StronglyConnectedComponentHelper_kosaraju();
+    }
+    return m_componentID;
 }

@@ -58,42 +58,42 @@ int main()
 #if 1       //@有向图
 
     //参考书的371 图4.2.7
-    DiGraph gp(13);
-    gp.addEdge(0, 5);
-    gp.addEdge(0, 1);
-    gp.addEdge(0, 6);
-    gp.addEdge(5, 4);
-    gp.addEdge(6, 4);
-    gp.addEdge(6, 9);
-    gp.addEdge(9, 11);
-    gp.addEdge(9, 12);
-    gp.addEdge(9, 10);
-    gp.addEdge(11, 12);
-    gp.addEdge(8, 7);
-    gp.addEdge(7, 6);
-    gp.addEdge(2, 0);
-    gp.addEdge(2, 3);
-    gp.addEdge(3, 5);
+    // DiGraph gp(13);
+    // gp.addEdge(0, 5);
+    // gp.addEdge(0, 1);
+    // gp.addEdge(0, 6);
+    // gp.addEdge(5, 4);
+    // gp.addEdge(6, 4);
+    // gp.addEdge(6, 9);
+    // gp.addEdge(9, 11);
+    // gp.addEdge(9, 12);
+    // gp.addEdge(9, 10);
+    // gp.addEdge(11, 12);
+    // gp.addEdge(8, 7);
+    // gp.addEdge(7, 6);
+    // gp.addEdge(2, 0);
+    // gp.addEdge(2, 3);
+    // gp.addEdge(3, 5);
 
     //Kahn 算法求拓扑序列
     // std::vector<int>  vec = gp.topologicalSortKahn();
 
     //深度优先搜索 逆后序
-    std::vector<int> vec = gp.DepthFirstSearch_reversePost();
-
-    for (auto vertex : vec)
-    {
-        std::cout << vertex << "-->";
-    }
-
-    if (gp.isDAG())
-    {
-        std::cout << "有向无环图" << std::endl;
-    }
-    else
-    {
-        std::cout << "有向有环图" << std::endl;
-    }
+    // std::vector<int> vec = gp.DepthFirstSearch_reversePost();
+    //
+    // for (auto vertex : vec)
+    // {
+    //     std::cout << vertex << "-->";
+    // }
+    //
+    // if (gp.isDAG())
+    // {
+    //     std::cout << "有向无环图" << std::endl;
+    // }
+    // else
+    // {
+    //     std::cout << "有向有环图" << std::endl;
+    // }
 
     // DiGraph reverseGraph = gp.reverse();
 
@@ -131,6 +131,22 @@ int main()
     // {
     //     std::cout << vertex << std::endl;
     // }
+
+
+    //强连通分量
+    DiGraph gp(5);
+    gp.addEdge(0, 1);
+    gp.addEdge(1, 2);
+    gp.addEdge(2, 0);
+    gp.addEdge(2, 3);
+    gp.addEdge(3, 4);
+    gp.addEdge(4, 3);
+
+    std::vector<int> vec = gp.getComponentNUM();
+    for (auto elem : vec)
+    {
+        std::cout << elem << " ";
+    }
 
 #endif      //!@有向图
 

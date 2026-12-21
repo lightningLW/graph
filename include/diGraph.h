@@ -14,6 +14,7 @@
 #include <deque>
 #include <set>
 #include <queue>
+#include <stack>
 
 class DiGraph {
 private:
@@ -53,10 +54,16 @@ private:
     void _topologicalSortKahnHelper(std::vector<int>& inDegree, std::queue<int>& que_inDegree_0, std::vector<int>& result) const;
 
     /*
-     * @brief: 强连通分量的辅助函数
-     * param
+     * @brief: 基于Kosaraju算法 强连通分量的辅助函数
     */
     void _StronglyConnectedComponentHelper_kosaraju();
+
+    /*
+     * @brief: 深度优先搜索的辅助函数, 永远确定强连通分量
+     * @param int @v: 顶点v为起始顶点
+     * @param std::vector<bool>& @visited: 是否被访问
+    */
+    void _dfsHelper_kosaraju(int v, std::vector<bool>& visited, int componentID);
 public:
     /*
      * @brief: 构造函数
@@ -178,6 +185,9 @@ public:
 
     //TODO: 强连通分量的总数
     int stronglyConnectedCnt() const;
+
+    //TODO: 获取强连通分量的编号
+    std::vector<int> getComponentNUM();
 
     //TODO: 顶点v 所在的强连通分量的编号
     int stronglyConnectedID(int v) const;
