@@ -20,6 +20,8 @@ private:
     int m_vertexCnt;                        //顶点总数
     int m_edgeCnt;                          //边总数
     std::vector<std::vector<int>> m_adj;    //邻接矩阵
+    std::vector<int> m_componentID;         //索引顶点对应的强连通分量的编号从0开始
+    int m_componentCnt;                     // 强连通分量的总数
 
     /*
      * @brief: 深度优先搜索的辅助函数
@@ -49,6 +51,12 @@ private:
      * @param std::vector<int>& @result: 拓扑序列
     */
     void _topologicalSortKahnHelper(std::vector<int>& inDegree, std::queue<int>& que_inDegree_0, std::vector<int>& result) const;
+
+    /*
+     * @brief: 强连通分量的辅助函数
+     * param
+    */
+    void _StronglyConnectedComponentHelper_kosaraju();
 public:
     /*
      * @brief: 构造函数

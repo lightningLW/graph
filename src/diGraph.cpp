@@ -13,6 +13,8 @@ DiGraph::DiGraph(int vertexCnt) : m_vertexCnt(vertexCnt)
 {
     m_adj.resize(m_vertexCnt);
     m_edgeCnt = 0;
+    m_componentCnt = -1;
+    m_componentID.resize(m_vertexCnt, -1);
 }
 
 void DiGraph::addEdge(int v, int w)
