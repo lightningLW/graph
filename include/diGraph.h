@@ -180,17 +180,41 @@ public:
     */
     std::vector<int> topologicalSortKahn() const;
 
-    //TODO: 两个顶点v, w 是 强连通的吗
+    /*
+     * @brief: v 是否可达 w (深度优先搜索判断)
+     * @param int @v: 源点
+     * @param int @u: 终点
+     * @return bool: 返回是否v可达w
+    */
+    bool reachable(int v, int u) const;
+
+    /*
+     * @brief: 判断顶点@v 和 顶点 @w 是否在同一个强连通分量中
+     * @param int @v: 顶点v
+     * @param int @w: 顶点w
+     * @return bool: true在一个强连通分量中; false 反之.
+    */
     bool stronglyConnected(int v, int w) const;
 
-    //TODO: 强连通分量的总数
-    int stronglyConnectedCnt() const;
+    /*
+     * @brief: 获取强连通分量的总数
+     * return int: 
+    */
+    int stronglyConnectedCnt();
 
-    //TODO: 获取强连通分量的编号
-    std::vector<int> getComponentNUM();
+    /*
+     * @brief: 获取每个顶点的强连通分量的ID(0, 1, ...)
+     * @return std::vector<int>: 索引顶点对应的值即为SCC编号
+    */
+    std::vector<int> ComponentID();
 
-    //TODO: 顶点v 所在的强连通分量的编号
-    int stronglyConnectedID(int v) const;
+    /*
+     * @brief: 顶点@v 所在的强连通分量的编号
+     * @return int: 强连通分量编号
+    */
+    int stronglyConnectedID(int v);
+
+    //TODO: Trajan算法 强连通
 
 };   //!class DiGraph
 #endif // !__DIGRAPH_H__

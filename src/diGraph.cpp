@@ -341,7 +341,23 @@ void DiGraph::_StronglyConnectedComponentHelper_kosaraju()
         }
         stk.pop();
     }
+    //QUESTION: 为什么可以访问逆图中的私有成员变量
     m_componentID = reverseGp.m_componentID;
+}
+
+bool DiGraph::reachable(int v, int u) const
+{
+    std::vector<int> parent = DFS(v);
+    if (parent.at(u) == -1)
+    {
+        return false;
+    }
+    return true;
+}
+
+bool DiGraph::stronglyConnected(int v, int w) const
+{
+    return (reachable(v, w) && reachable(w, v));
 }
 
 void DiGraph::_dfsHelper_kosaraju(int v, std::vector<bool>& visited, int componentID)
@@ -361,11 +377,29 @@ void DiGraph::_dfsHelper_kosaraju(int v, std::vector<bool>& visited, int compone
     }
 }
 
-std::vector<int> DiGraph::getComponentNUM()
+std::vector<int> DiGraph::ComponentID()
 {
     if (m_componentCnt == 0)
     {
         _StronglyConnectedComponentHelper_kosaraju();
     }
     return m_componentID;
+}
+
+int DiGraph::stronglyConnectedCnt()
+{
+    if (m_componentCnt == 0)
+    {
+        _StronglyConnectedComponentHelper_kosaraju();
+    }
+    return m_componentCnt;
+}
+
+int DiGraph::stronglyConnectedID(int v)
+{
+    if (m_componentCnt == 0)
+    {
+        _StronglyConnectedComponentHelper_kosaraju();
+    }
+    return m_componentID.at(v);
 }

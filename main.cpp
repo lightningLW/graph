@@ -134,18 +134,39 @@ int main()
 
 
     //强连通分量
-    DiGraph gp(5);
+    DiGraph gp(13);
     gp.addEdge(0, 1);
-    gp.addEdge(1, 2);
+    gp.addEdge(0, 5);
     gp.addEdge(2, 0);
     gp.addEdge(2, 3);
-    gp.addEdge(3, 4);
+    gp.addEdge(3, 5);
+    gp.addEdge(3, 2);
     gp.addEdge(4, 3);
+    gp.addEdge(4, 2);
+    gp.addEdge(5, 4);
+    gp.addEdge(6, 0);
+    gp.addEdge(6, 4);
+    gp.addEdge(6, 9);
+    gp.addEdge(7, 6);
+    gp.addEdge(7, 8);
+    gp.addEdge(8, 7);
+    gp.addEdge(8, 9);
+    gp.addEdge(9, 11);
+    gp.addEdge(9, 10);
+    gp.addEdge(10, 12);
+    gp.addEdge(11, 4);
+    gp.addEdge(11, 12);
+    gp.addEdge(12, 9);
 
-    std::vector<int> vec = gp.getComponentNUM();
-    for (auto elem : vec)
+    std::cout << gp.stronglyConnectedCnt() << std::endl;
+
+    std::cout << gp.stronglyConnectedID(4) << std::endl;
+
+
+    std::vector<int> vec = gp.ComponentID();
+    for (int vertex = 0; vertex != vec.size(); ++vertex)
     {
-        std::cout << elem << " ";
+        std::cout << "[" << vertex << "]: " << vec.at(vertex) << " ";
     }
 
 #endif      //!@有向图
