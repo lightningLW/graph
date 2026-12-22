@@ -341,7 +341,8 @@ void DiGraph::_StronglyConnectedComponentHelper_kosaraju()
         }
         stk.pop();
     }
-    //QUESTION: 为什么可以访问逆图中的私有成员变量
+    //C++的访问控制以类为单位, 不按具体对象实例区分
+    //同一类的成员函数可以访问任意一个同类对象的私有成员
     m_componentID = reverseGp.m_componentID;
 }
 
