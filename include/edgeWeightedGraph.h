@@ -15,23 +15,71 @@ struct Edge {
     int v2;
     double weight;
     Edge(int _v1 = 0, int _v2 = 0, double _weight = 0.0) : v1(_v1), v2(_v2), weight(_weight) {}
+    // operator<
+    bool operator<(const Edge& other) const
+    {
+        return weight < other.weight;
+    }
+    // operator>
+    bool operator>(const Edge& other) const
+    {
+        return weight > other.weight;
+    }
+
+    //operator==
+    // bool operator==(const Edge& other) const
+    // {
+    //     if (v1 == other.v1)
+    //     {
+    //         return v2 == other.v2;
+    //     }
+    //     else if (v1 == other.v2)
+    //     {
+    //         return v2 == other.v1;
+    //     }
+    //     else
+    //     {
+    //         return false;
+    //     }
+    // }
 }; //!strcut Edge
 
 class EdgeWeightedGraph {
 private:
+    int m_vertexCnt;                //顶点数量
+    int m_edgeCnt;                  //边数量
+    std::vector<std::vector<Edge>> m_adj;        //顶点索引的邻接矩阵
+    std::vector<Edge> m_edges;        //图的边
 public:
-    //TODO: 构造函数
+    /*
+     * @brief: 构造函数
+     * @param int @vCnt: 图的顶点数量
+    */
     EdgeWeightedGraph(int vCnt = 0);
-    //TODO: 顶点数
+    //析构函数
+    ~EdgeWeightedGraph() = default;
+
+    /*
+     * @brief: 获取图的顶点数量
+    */
     int vertexCnt() const;
-    //TODO: 边数
+
+    /*
+     * @brief: 获取图的边数量
+    */
     int edgeCnt() const;
-    //TODO: 返回所有边
+
+    /*
+     * @brief: 获取图的所有边
+     * @return std::vector:
+    */
     std::vector<Edge> edges() const;
     //TODO: 添加边
-    void addEdge(Edge& edge);
+    void addEdge(const Edge& edge);
     //TODO: 与顶点v相关联的所有边
     std::vector<Edge> adj(int v) const;
+    //TODO: 返回MST的构成的边(prim)
+    std::vector<Edge> prim_MST() const;
 }; // !class EdgeWeightedGraph
 
 #endif // !__EDGEWEIGHTEDGRAPH_H__

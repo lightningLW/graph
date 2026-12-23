@@ -2,6 +2,8 @@
 #include "graph.h"
 #include "undirectedGraph.h"
 #include "diGraph.h"
+#include "edgeWeightedGraph.h"
+#include <queue>
 
 int main()
 {
@@ -55,7 +57,7 @@ int main()
     }
 #endif       //@无向无权图
 
-#if 1       //@有向图
+#if 0       //@有向图
 
     //参考书的371 图4.2.7
     // DiGraph gp(13);
@@ -170,6 +172,11 @@ int main()
     }
 
 #endif      //!@有向图
+
+#if 1       //@有权无向图
+
+
+#endif      //!@有权无向图
 
     return 0;
 }
