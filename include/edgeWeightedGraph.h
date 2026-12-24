@@ -26,6 +26,27 @@ struct Edge {
         return weight > other.weight;
     }
 
+    /*
+     * @brief: 求另一个顶点编号 
+     * @param int @v: 其一顶点编号
+     * @return int: 如果@v不是边的两端顶点之一, 返回-1
+    */
+    int anotherVertex(int v) const
+    {
+        if (v == v1)
+        {
+            return v2;
+        }
+        else if (v == v2)
+        {
+            return v1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+
     //operator==
     // bool operator==(const Edge& other) const
     // {
@@ -87,8 +108,12 @@ public:
      * @return std::vector<Edge>:
     */
     std::vector<Edge> adj(int v) const;
-    //TODO: 返回MST的构成的边(prim)
-    std::vector<Edge> prim_MST() const;
+
+    /*
+     * @brief: 延时prim求最小生成树MST 
+     * @return std::vector: MST边的集合
+    */
+    std::vector<Edge> lazyPrim_MST() const;
 }; // !class EdgeWeightedGraph
 
 #endif // !__EDGEWEIGHTEDGRAPH_H__

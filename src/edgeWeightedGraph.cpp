@@ -7,6 +7,7 @@
 ***********************************************************************************************************************/
 
 #include "edgeWeightedGraph.h"
+#include <queue>
 
 EdgeWeightedGraph::EdgeWeightedGraph(int vCnt) : m_vertexCnt(vCnt)
 {
@@ -47,4 +48,52 @@ void EdgeWeightedGraph::addEdge(const Edge &edge)
 std::vector<Edge> EdgeWeightedGraph::adj(int v) const
 {
     return m_adj.at(v);
+}
+
+std::vector<Edge> EdgeWeightedGraph::lazyPrim_MST() const
+{
+    std::vector<bool> inMSTmarked(m_vertexCnt, false);              //标记顶点是否在最小生成树中
+    //横切边优先队列
+    //小根堆, 最小元素在队首
+    std::priority_queue<Edge, std::vector<Edge>, std::greater<Edge>> crossCutEdge;       
+    //假设从顶点0开始往MST中加入顶点
+    int curVertex = 0;
+    inMSTmarked.at(curVertex) = true;
+    for (auto edge : adj(curVertex))
+    {
+        crossCutEdge.push(edge);
+    }
+    //遍历横切边优先队列, 取队首加入MST
+    std::vector<Edge> result;
+    while (!crossCutEdge.empty() && result.size() != m_vertexCnt - 1)
+    {
+        //获取边的顶点信息
+        Edge topEdge = crossCutEdge.top();
+        crossCutEdge.pop();                 //弹出队首边
+        int v1 = topEdge.v1;
+        int v2 = topEdge.v2;
+        //如果最小边的两个顶点都在MST中, 该边失效
+        if (inMSTmarked.at(v1) && inMSTmarked.at(v2))
+        {
+            continue;
+        }
+        result.push_back(topEdge);          //将队首边压入最小生成树
+        if (inMSTmarked.at(v1) == true)
+        {
+            curVertex = v1;
+        }
+        else
+        {
+            curVertex = v2;
+        }
+        //将权值最小边的另一个顶点加入MST
+        int joinVertex = topEdge.anotherVertex(curVertex);
+        inMSTmarked.at(joinVertex) = true;
+        //新加入顶点的横切边加入到优先队列中
+        for (auto edge : adj(joinVertex))
+        {
+            crossCutEdge.push(edge);
+        }
+    }
+    return result;
 }

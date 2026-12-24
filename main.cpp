@@ -175,25 +175,45 @@ int main()
 
 #if 1       //@有权无向图
 
-    EdgeWeightedGraph weightGP(3);
-    weightGP.addEdge(Edge(0, 1, 0.1));
-    weightGP.addEdge(Edge(0, 2, 0.2));
+    EdgeWeightedGraph weightGP(8);
+    weightGP.addEdge(Edge(0, 7, 0.16));
+    weightGP.addEdge(Edge(0, 2, 0.26));
+    weightGP.addEdge(Edge(0, 4, 0.38));
+    weightGP.addEdge(Edge(6, 0, 0.58));
+    weightGP.addEdge(Edge(1, 7, 0.19));
+    weightGP.addEdge(Edge(5, 7, 0.28));
+    weightGP.addEdge(Edge(2, 7, 0.34));
+    weightGP.addEdge(Edge(4, 7, 0.37));
+    weightGP.addEdge(Edge(1, 3, 0.29));
+    weightGP.addEdge(Edge(1, 5, 0.32));
+    weightGP.addEdge(Edge(1, 2, 0.36));
+    weightGP.addEdge(Edge(2, 3, 0.17));
+    weightGP.addEdge(Edge(6, 2, 0.4));
+    weightGP.addEdge(Edge(3, 6, 0.52));
+    weightGP.addEdge(Edge(4, 5, 0.35));
+    weightGP.addEdge(Edge(6, 4, 0.93));
 
-    for (auto elem : weightGP.adj(0))
+    std::vector<Edge> MSTvec = weightGP.lazyPrim_MST();
+    for (auto edge : MSTvec)
     {
-         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+         std::cout << edge.v1 << "--" << edge.v2 << std::endl;
     }
-    std::cout << std::endl;
-    for (auto elem : weightGP.adj(1))
-    {
-         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
-    }
-    std::cout << std::endl;
-    for (auto elem : weightGP.adj(2))
-    {
-         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
-    }
-    std::cout << std::endl;
+
+    // for (auto elem : weightGP.adj(0))
+    // {
+    //      std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    // }
+    // std::cout << std::endl;
+    // for (auto elem : weightGP.adj(1))
+    // {
+    //      std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    // }
+    // std::cout << std::endl;
+    // for (auto elem : weightGP.adj(2))
+    // {
+    //      std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    // }
+    // std::cout << std::endl;
 
 #endif      //!@有权无向图
 
