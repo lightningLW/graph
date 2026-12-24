@@ -8,6 +8,7 @@
 ***********************************************************************************************************************/
 
 #include "diGraph.h"
+#include <algorithm>
 
 DiGraph::DiGraph(int vertexCnt) : m_vertexCnt(vertexCnt)
 {

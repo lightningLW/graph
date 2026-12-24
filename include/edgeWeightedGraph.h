@@ -74,9 +74,18 @@ public:
      * @return std::vector:
     */
     std::vector<Edge> edges() const;
-    //TODO: 添加边
+
+    /*
+     * @brief: 添加边@edge到图中
+     * @param const Edge& @edge: 边
+    */
     void addEdge(const Edge& edge);
-    //TODO: 与顶点v相关联的所有边
+
+    /*
+     * @brief: 获取与顶点关联的所有边
+     * @param int @v: 顶点v
+     * @return std::vector<Edge>:
+    */
     std::vector<Edge> adj(int v) const;
     //TODO: 返回MST的构成的边(prim)
     std::vector<Edge> prim_MST() const;

@@ -8,6 +8,7 @@
 ***********************************************************************************************************************/
 
 #include "undirectedGraph.h"
+#include <algorithm>
 
 UndirectedGraph::UndirectedGraph(int n) : m_VertexCnt(n)
 {

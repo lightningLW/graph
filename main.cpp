@@ -175,6 +175,25 @@ int main()
 
 #if 1       //@有权无向图
 
+    EdgeWeightedGraph weightGP(3);
+    weightGP.addEdge(Edge(0, 1, 0.1));
+    weightGP.addEdge(Edge(0, 2, 0.2));
+
+    for (auto elem : weightGP.adj(0))
+    {
+         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    }
+    std::cout << std::endl;
+    for (auto elem : weightGP.adj(1))
+    {
+         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    }
+    std::cout << std::endl;
+    for (auto elem : weightGP.adj(2))
+    {
+         std::cout << elem.v1 << "--" << elem.v2 << ": " << elem.weight << std::endl;
+    }
+    std::cout << std::endl;
 
 #endif      //!@有权无向图
 

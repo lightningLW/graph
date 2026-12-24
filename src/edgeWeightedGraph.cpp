@@ -32,7 +32,6 @@ void EdgeWeightedGraph::addEdge(const Edge &edge)
 {
     int v1 = edge.v1;
     int v2 = edge.v2;
-    //TODO: 需要判断是否已有边
     for (auto edge_v1 : m_adj.at(v1))
     {
         if (edge_v1.v2 == v2)
@@ -43,4 +42,9 @@ void EdgeWeightedGraph::addEdge(const Edge &edge)
     m_adj.at(v1).push_back(edge);
     m_adj.at(v2).push_back(edge);
     m_edges.push_back(edge);
+}
+
+std::vector<Edge> EdgeWeightedGraph::adj(int v) const
+{
+    return m_adj.at(v);
 }
