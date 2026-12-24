@@ -114,6 +114,13 @@ public:
      * @return std::vector: MST边的集合
     */
     std::vector<Edge> lazyPrim_MST() const;
+
+    /*
+     * @brief: 即时prim算法求MST
+     * @return std::vector: MST边的集合
+    */
+    //TODO: 即时prim算法求MST
+    std::vector<Edge> prim_MST() const;
 }; // !class EdgeWeightedGraph
 
 #endif // !__EDGEWEIGHTEDGRAPH_H__
