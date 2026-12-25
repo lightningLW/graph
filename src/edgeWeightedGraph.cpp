@@ -104,7 +104,6 @@ std::vector<Edge> EdgeWeightedGraph::kruskal_MST() const
 {
     //并查集
     Union_find  unionSet(m_vertexCnt);
-
     std::vector<Edge> tmp = m_edges;
     std::sort(tmp.begin(), tmp.end(), std::less<Edge>());
     std::vector<Edge> result;
