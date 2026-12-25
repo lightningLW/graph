@@ -120,6 +120,7 @@ public:
      * @return std::vector: MST边的集合
     */
     //TODO: 即时prim算法求MST
+    //需要索引最小优先队列, C++标准库没有提供, 需要自己实现(暂不实现)
     std::vector<Edge> prim_MST() const;
 }; // !class EdgeWeightedGraph
 

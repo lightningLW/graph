@@ -97,12 +97,3 @@ std::vector<Edge> EdgeWeightedGraph::lazyPrim_MST() const
     }
     return result;
 }
-
-std::vector<Edge> EdgeWeightedGraph::prim_MST() const
-{
-    std::vector<Edge> result;
-
-    // 每个顶点到MST树的最小权值
-
-    return result;
-}
