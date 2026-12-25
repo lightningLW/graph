@@ -31,6 +31,7 @@ add_executable(a.out
     ${PROJECT_SOURCE_DIR}/src/undirectedGraph.cpp
     ${PROJECT_SOURCE_DIR}/src/diGraph.cpp
     ${PROJECT_SOURCE_DIR}/src/edgeWeightedGraph.cpp         #有权无向图
+    ${PROJECT_SOURCE_DIR}/src/EdgeWeightedDiGraph.cpp       #加权有向图
 )
 # !@指定 可执行文件
 
