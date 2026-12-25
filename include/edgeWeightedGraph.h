@@ -122,6 +122,13 @@ public:
     //TODO: 即时prim算法求MST
     //需要索引最小优先队列, C++标准库没有提供, 需要自己实现(暂不实现)
     std::vector<Edge> prim_MST() const;
+
+    /*
+     * @brief: 克鲁斯卡尔Kruskal算法 求最小生成树MST
+     * @return std::vector<Edge> 最小生成树的边集合
+     * @note 利用并查集(Union find)判断是否成环
+    */
+    std::vector<Edge> kruskal_MST() const;
 }; // !class EdgeWeightedGraph
 
 #endif // !__EDGEWEIGHTEDGRAPH_H__

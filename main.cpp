@@ -193,7 +193,8 @@ int main()
     weightGP.addEdge(Edge(4, 5, 0.35));
     weightGP.addEdge(Edge(6, 4, 0.93));
 
-    std::vector<Edge> MSTvec = weightGP.lazyPrim_MST();
+    // std::vector<Edge> MSTvec = weightGP.lazyPrim_MST();
+    std::vector<Edge> MSTvec = weightGP.kruskal_MST();
     for (auto edge : MSTvec)
     {
          std::cout << edge.v1 << "--" << edge.v2 << std::endl;

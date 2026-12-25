@@ -8,6 +8,8 @@
 
 #include "edgeWeightedGraph.h"
 #include <queue>
+#include <algorithm>
+#include "union_find.h"
 
 EdgeWeightedGraph::EdgeWeightedGraph(int vCnt) : m_vertexCnt(vCnt)
 {
@@ -93,6 +95,34 @@ std::vector<Edge> EdgeWeightedGraph::lazyPrim_MST() const
         for (auto edge : adj(joinVertex))
         {
             crossCutEdge.push(edge);
+        }
+    }
+    return result;
+}
+
+std::vector<Edge> EdgeWeightedGraph::kruskal_MST() const
+{
+    //并查集
+    Union_find  unionSet(m_vertexCnt);
+
+    std::vector<Edge> tmp = m_edges;
+    std::sort(tmp.begin(), tmp.end(), std::less<Edge>());
+    std::vector<Edge> result;
+    for (auto edge : tmp)
+    {
+        double v1 = edge.v1;
+        double v2 = edge.v2;
+
+        //两个顶点合并, 如果已经在一个集合中, 返回false;否则返回true
+        bool isConntected = unionSet.unite(v1, v2);
+        if (!isConntected)
+        {
+            continue;
+        }
+        result.push_back(edge);
+        if (result.size() == m_vertexCnt - 1)
+        {
+            break;
         }
     }
     return result;
