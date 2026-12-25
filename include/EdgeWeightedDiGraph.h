@@ -11,13 +11,14 @@
 #define __EDGEWEIGHTEDDIGRAPH_H__
 
 #include <vector>
+#include <queue>
 
 //加权有向边
 struct DiEdge {
     int m_beg;
     int m_end;
     double m_weight;
-    DiEdge(int _beg, int _end, double _weight) : m_beg(_beg), m_end(_end), m_weight(_weight){}
+    DiEdge(int _beg = -1, int _end = -1, double _weight = 0.0) : m_beg(_beg), m_end(_end), m_weight(_weight){}
 
     //operator<
     bool operator<(const DiEdge& rParam) const
@@ -43,6 +44,17 @@ private:
     int m_vertexCnt;                            //顶点总数
     std::vector<DiEdge> m_edges;                //图所有边集合
     std::vector<std::vector<DiEdge>> m_adj;     //顶点编号索引的邻接矩阵
+    std::vector<std::vector<DiEdge>> m_inDegree;//顶点索引的入度边集合
+
+    /*
+     * @brief 广度优先搜索辅助函数
+     * @param int @beg 以beg为起始点,深度优先搜索
+     * @param std::vector<DiEdge>& @edgeTo 顶点索引的来时边
+     * @param std::vector<bool>& @visited 标记索引顶点是否被访问过
+     * @param std::vector<int>& @que 广度优先搜索时, 顶点的队列
+     * @return std::vector<DiEdge> 从顶点编号为索引的来时的边
+    */
+    std::vector<DiEdge> _bfsHelper(int beg, std::vector<DiEdge>& edgeTo, std::vector<bool> visited, std::queue<int>& que) const;
 public:
     /*
      * @brief 构造函数
@@ -90,7 +102,6 @@ public:
      * @param int @end 终点
      * return bool 可达返回true; 否则, 反之.
     */
-    //TODO: 是否可达
     bool isArrive(int beg, int end) const;
 
     /*
@@ -110,6 +121,13 @@ public:
     */
     //TODO: 最短路径的路径
     std::vector<DiEdge> SP(int beg, int end) const;
+
+    /*
+     * @brief 以顶点@beg广度优先搜索
+     * @param int @beg 广度优先搜索的起点
+     * @return std::vector<DiEdge> 索引的顶点来时边, 无法可达的顶点来时边DiEdge{-1, -1, 0.0}
+    */
+    std::vector<DiEdge> BFS(int beg) const;
 
 }; //!class EdgeWeightedDiGraph
 

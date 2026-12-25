@@ -4,6 +4,7 @@
 #include "diGraph.h"
 #include "edgeWeightedGraph.h"
 #include <queue>
+#include "EdgeWeightedDiGraph.h"
 
 int main()
 {
@@ -173,7 +174,7 @@ int main()
 
 #endif      //!@有向图
 
-#if 1       //@有权无向图
+#if 0       //@有权无向图
 
     EdgeWeightedGraph weightGP(8);
     weightGP.addEdge(Edge(0, 7, 0.16));
@@ -217,6 +218,32 @@ int main()
     // std::cout << std::endl;
 
 #endif      //!@有权无向图
+
+#if 1       //@加权有向图
+
+    EdgeWeightedDiGraph gp(8);
+    gp.addEdge(DiEdge{4, 5, 0.35});
+    gp.addEdge(DiEdge{5, 4, 0.35});
+    gp.addEdge(DiEdge{4, 7, 0.37});
+    gp.addEdge(DiEdge{5, 7, 0.28});
+    gp.addEdge(DiEdge{7, 5, 0.28});
+    // gp.addEdge(DiEdge{5, 1, 0.32});
+    gp.addEdge(DiEdge{0, 4, 0.38});
+    gp.addEdge(DiEdge{0, 2, 0.26});
+    gp.addEdge(DiEdge{7, 3, 0.39});
+    gp.addEdge(DiEdge{1, 3, 0.29});
+    gp.addEdge(DiEdge{2, 7, 0.34});
+    gp.addEdge(DiEdge{6, 2, 0.4});
+    gp.addEdge(DiEdge{3, 6, 0.52});
+    gp.addEdge(DiEdge{6, 0, 0.58});
+    gp.addEdge(DiEdge{6, 4, 0.93});
+
+    if (gp.isArrive(5, 1))
+    {
+        std::cout << "Arrive!" << std::endl;
+    }
+
+#endif      //!@加权有向图
 
     return 0;
 }
