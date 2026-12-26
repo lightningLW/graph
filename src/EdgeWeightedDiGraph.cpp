@@ -9,6 +9,7 @@
 
 #include "EdgeWeightedDiGraph.h"
 #include <algorithm>
+#include <queue>
 
 EdgeWeightedDiGraph::EdgeWeightedDiGraph(int vCnt) : m_vertexCnt(vCnt)
 {
@@ -111,4 +112,56 @@ bool EdgeWeightedDiGraph::isArrive(int beg, int end) const
     {
         return true;
     }
+}
+
+std::vector<int> EdgeWeightedDiGraph::Dijkstra(int s) const
+{
+
+    std::vector<int> pre(m_vertexCnt, -1); 
+    //distTo[] 索引顶点到起点@s的权值
+    std::vector<double> distTo(m_vertexCnt, std::numeric_limits<double>::max());
+    distTo.at(s) = 0;       //起点到自己本身的权值为0
+
+    //inSPT[] 标记是否已确定加入到最短路径树中
+    std::vector<bool> inSPT(m_vertexCnt, false);
+    inSPT.at(s) = true;
+
+    // std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<std::pair<double, int>>> distTo_que;
+    std::priority_queue<std::pair<double, DiEdge>, std::vector<std::pair<double, DiEdge>>, std::greater<std::pair<double, DiEdge>>> distTo_que;
+
+    int curVertex = s;
+    while (true)
+    {
+        for (auto neighbor : m_adj.at(curVertex))
+        {
+            int v1 = neighbor.m_beg;
+            int v2 = neighbor.m_end;
+            double weight = neighbor.m_weight;
+            //需要relax操作
+            if (distTo.at(v2) > distTo.at(curVertex) + weight)
+            {
+                distTo.at(v2) = distTo.at(curVertex) + weight;
+                // distTo_que.push(std::make_pair(distTo.at(v2), v2));
+                distTo_que.push(std::make_pair(distTo.at(v2), neighbor));
+            }
+        }
+
+        auto curMin = distTo_que.top();
+        int v1 = curMin.second.m_beg;
+        int v2 = curMin.second.m_end;
+        distTo_que.pop();
+        // if (!inSPT.at(curMin.second))
+        if (!inSPT.at(v2))
+        {
+            inSPT.at(v2) = true;
+            //BUG: 
+            pre.at(v2) = v1;
+        }
+        if (distTo_que.empty())
+        {
+            break;
+        }
+        curVertex = v2;
+    }
+    return pre;
 }

@@ -227,7 +227,7 @@ int main()
     gp.addEdge(DiEdge{4, 7, 0.37});
     gp.addEdge(DiEdge{5, 7, 0.28});
     gp.addEdge(DiEdge{7, 5, 0.28});
-    // gp.addEdge(DiEdge{5, 1, 0.32});
+    gp.addEdge(DiEdge{5, 1, 0.32});
     gp.addEdge(DiEdge{0, 4, 0.38});
     gp.addEdge(DiEdge{0, 2, 0.26});
     gp.addEdge(DiEdge{7, 3, 0.39});
@@ -238,10 +238,16 @@ int main()
     gp.addEdge(DiEdge{6, 0, 0.58});
     gp.addEdge(DiEdge{6, 4, 0.93});
 
-    if (gp.isArrive(5, 1))
+
+    std::vector<int> pre = gp.Dijkstra(0);
+    for (int i = 0; i != pre.size(); ++i)
     {
-        std::cout << "Arrive!" << std::endl;
+        std::cout << i << ": " << pre.at(i) << std::endl;
     }
+    // if (gp.isArrive(5, 1))
+    // {
+    //     std::cout << "Arrive!" << std::endl;
+    // }
 
 #endif      //!@加权有向图
 

@@ -105,6 +105,14 @@ public:
     bool isArrive(int beg, int end) const;
 
     /*
+     * @brief 求起点@s最短路径树
+     * @param int @s 起点
+     * @return std::vector<DiEdge> 索引的顶点的来时路
+    */
+    //TODO: Dijkstra
+    std::vector<int> Dijkstra(int s) const;
+
+    /*
      * @brief @beg-->@end 最短路径的权值
      * @param int @beg 源点
      * @param int @end 终点
