@@ -107,10 +107,9 @@ public:
     /*
      * @brief 求起点@s最短路径树
      * @param int @s 起点
-     * @return std::vector<DiEdge> 索引的顶点的来时路
+     * @return std::vector<std::pair<double, int>> first: 到该顶点的最短路径; second:索引的顶点的来时路
     */
-    //TODO: Dijkstra
-    std::vector<int> Dijkstra(int s) const;
+    std::vector<std::pair<double, int>> Dijkstra(int s) const;
 
     /*
      * @brief @beg-->@end 最短路径的权值
@@ -118,17 +117,15 @@ public:
      * @param int @end 终点
      * return double
     */
-    //TODO: 最短路径权值
     double SPvalue(int beg, int end) const;
 
     /*
      * @brief @beg-->@end 最短路径的具体路径
      * @param int @beg 源点
      * @param int @end 终点
-     * return std::vector<DiEdge>
+     * return std::vector<int> beg --> end 的顶点
     */
-    //TODO: 最短路径的路径
-    std::vector<DiEdge> SP(int beg, int end) const;
+    std::vector<int> SP(int beg, int end) const;
 
     /*
      * @brief 以顶点@beg广度优先搜索

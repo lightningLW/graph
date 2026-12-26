@@ -114,10 +114,11 @@ bool EdgeWeightedDiGraph::isArrive(int beg, int end) const
     }
 }
 
-std::vector<int> EdgeWeightedDiGraph::Dijkstra(int s) const
+std::vector<std::pair<double, int>> EdgeWeightedDiGraph::Dijkstra(int s) const
 {
-
-    std::vector<int> pre(m_vertexCnt, -1); 
+    //到索引顶点的最短路径的最后一段的父节点 来时路
+    std::vector<std::pair<double, int>> pre(m_vertexCnt, std::make_pair(std::numeric_limits<double>::max(), -1));
+    pre.at(s) = std::make_pair(0, s);      //起点
     //distTo[] 索引顶点到起点@s的权值
     std::vector<double> distTo(m_vertexCnt, std::numeric_limits<double>::max());
     distTo.at(s) = 0;       //起点到自己本身的权值为0
@@ -126,15 +127,15 @@ std::vector<int> EdgeWeightedDiGraph::Dijkstra(int s) const
     std::vector<bool> inSPT(m_vertexCnt, false);
     inSPT.at(s) = true;
 
-    // std::priority_queue<std::pair<double, int>, std::vector<std::pair<double, int>>, std::greater<std::pair<double, int>>> distTo_que;
-    std::priority_queue<std::pair<double, DiEdge>, std::vector<std::pair<double, DiEdge>>, std::greater<std::pair<double, DiEdge>>> distTo_que;
+    //优先队列, 存储其他顶点到起点的距离, 每次处理队首元素, 即最短距离
+    using Type_queElem = std::pair<double, DiEdge>;
+    std::priority_queue<Type_queElem, std::vector<Type_queElem>, std::greater<Type_queElem>> distTo_que;
 
     int curVertex = s;
     while (true)
     {
         for (auto neighbor : m_adj.at(curVertex))
         {
-            int v1 = neighbor.m_beg;
             int v2 = neighbor.m_end;
             double weight = neighbor.m_weight;
             //需要relax操作
@@ -154,8 +155,7 @@ std::vector<int> EdgeWeightedDiGraph::Dijkstra(int s) const
         if (!inSPT.at(v2))
         {
             inSPT.at(v2) = true;
-            //BUG: 
-            pre.at(v2) = v1;
+            pre.at(v2) = std::make_pair(curMin.first, v1);
         }
         if (distTo_que.empty())
         {
@@ -164,4 +164,24 @@ std::vector<int> EdgeWeightedDiGraph::Dijkstra(int s) const
         curVertex = v2;
     }
     return pre;
+}
+
+double EdgeWeightedDiGraph::SPvalue(int beg, int end) const
+{
+    std::vector<std::pair<double, int>> result = Dijkstra(beg);
+    return result.at(end).first;
+}
+
+std::vector<int> EdgeWeightedDiGraph::SP(int beg, int end) const
+{
+    std::vector<std::pair<double, int>> res = Dijkstra(beg);
+    std::vector<int> tmp_result;
+    int curVertex = end;
+    while (curVertex != beg)
+    {
+        tmp_result.push_back(curVertex);
+        curVertex = res.at(curVertex).second;
+    }
+    tmp_result.push_back(curVertex);
+    return std::vector<int>(tmp_result.crbegin(), tmp_result.crend());
 }

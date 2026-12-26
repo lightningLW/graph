@@ -238,12 +238,17 @@ int main()
     gp.addEdge(DiEdge{6, 0, 0.58});
     gp.addEdge(DiEdge{6, 4, 0.93});
 
-
-    std::vector<int> pre = gp.Dijkstra(0);
-    for (int i = 0; i != pre.size(); ++i)
+    std::vector<int> vec = gp.SP(0, 6);
+    for (int i = 0; i != vec.size(); ++i)
     {
-        std::cout << i << ": " << pre.at(i) << std::endl;
+        std::cout << vec[i] << " ";
     }
+
+    // std::vector<std::pair<double , int>> pre = gp.Dijkstra(0);
+    // for (int i = 0; i != pre.size(); ++i)
+    // {
+    //     std::cout << i << ": " << pre.at(i).first << " " << pre.at(i).second << std::endl;
+    // }
     // if (gp.isArrive(5, 1))
     // {
     //     std::cout << "Arrive!" << std::endl;
